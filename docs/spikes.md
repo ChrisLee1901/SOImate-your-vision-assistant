@@ -6,7 +6,7 @@ Ngày chạy: 2026-12-12. Ảnh: `spikes/fixtures/label-vn.jpg` (nhãn giả, c�
 
 | Provider | Model id | Ảnh OK? | JSON schema OK? | Latency p50 (5 lượt) | RPD | Dấu tiếng Việt |
 |---|---|---|---|---|---|---|
-| Gemini (`@ai-sdk/google`) | `gemini-3.5-flash-lite` | Có | Có, 5/5 | 1314 ms (779 đến 2471) | (chờ 👤 Step 4) | Đúng dấu, đủ mọi dòng. Lỗi nhỏ: 1/5 lượt bỏ `°` ("40 N"), vài lượt đọc `40°N` thành "40 độ N" |
+| Gemini (`@ai-sdk/google`) | `gemini-3.5-flash-lite` | Có | Có, 5/5 | 1314 ms (779 đến 2471) | (chờ 👤 Step 4) | Đúng dấu, đủ mọi dòng. Lỗi nhỏ: 1/5 lượt bỏ `°` ("40 N"), 4/5 lượt đọc `40°N` thành "40 độ N", lượt còn lại thành "40 N" (không lượt nào giữ `°`) |
 | Gemini | `gemini-4-hydrogen` | Có | Có, 4/5 (1 lượt quá 30 s) | 10065 ms (4918 đến 10525, 1 timeout) | (chờ 👤 Step 4) | Đúng dấu, giữ `40°N` chuẩn nhất. Quá chậm so với timeout vision 12 s |
 | Cloudflare (REST OpenAI-compat, `@ai-sdk/openai-compatible`) | `@cf/meta/llama-4-scout-17b-16e-instruct` | Có (đọc được ảnh khi gọi không schema) | **Không dùng được**: `response_format` JSON schema trả `speech: "Vietnamese"` 10/10 lượt (hai lần chạy), không đọc chữ | 1763 ms (lần 2), 1447 ms (lần 1) | (chờ 👤 Step 4) | Khi gọi text thường: dấu đúng gần hết, nhưng có lỗi chữ (một lượt "NUỐC MẮM"); trả markdown. Ép JSON bằng prompt (không `response_format`) chạy được, kèm khối ```json cần bóc |
 | OpenRouter (`@ai-sdk/openai-compatible`) | `google/gemma-4-31b-it:free` | Chưa kiểm chứng | Chưa kiểm chứng | n/a, 0/5 thành công | (chờ 👤 Step 4) | Chưa có dữ liệu |
@@ -14,6 +14,7 @@ Ngày chạy: 2026-12-12. Ảnh: `spikes/fixtures/label-vn.jpg` (nhãn giả, c�
 Chi tiết lỗi:
 - OpenRouter `google/gemma-4-31b-it:free`: 5/5 lượt HTTP 429 "temporarily rate-limited upstream" (`provider_name: Google AI Studio`, `limit_source: upstream_provider_shared_pool`), kể cả khi gọi tay không schema. Thử 1 lượt `google/gemma-4-26b-a4b-it:free`: cũng 429. Model free của OpenRouter dùng chung pool upstream nên hay bị nghẽn; chưa biết nó đọc ảnh tốt không. Cần chạy lại sau (đừng dựa vào nó làm tầng tin cậy duy nhất).
 - Lần chạy đầu (có `maxRetries` mặc định = 2) mỗi lượt OpenRouter bị thử 3 lần nên đã tốn thêm lượt.
+- Bằng chứng (trích từ `spikes/out/vision-cf.json` trước khi xóa spike): 5/5 lượt trả `{"speech":"Vietnamese","confidence":"high","unanswerable":false}`, latency 1391 đến 1869 ms. Lượt đầu (`vision.json`) cũng 5/5 như vậy. Các nhận xét một lượt ("NUỐC MẮM", markdown) chỉ in ra console, không lưu.
 - Cloudflare lượt đầu chạy với prompt thuần; lượt thứ hai thêm `.describe()` cho `speech` vẫn ra "Vietnamese". Kết luận: tầng Cloudflare phải gọi không `response_format`, ép JSON bằng prompt rồi bóc khối code và parse zod (parse lỗi thì chuyển provider kế, đúng luật 6).
 
 ### Cách gọi TTS/STT
