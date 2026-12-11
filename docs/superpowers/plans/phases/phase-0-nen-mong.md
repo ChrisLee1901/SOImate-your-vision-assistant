@@ -66,14 +66,14 @@ Task/step có nhãn 👤 thì dừng lại và hỏi tôi.
 **Files:**
 - Create: `spikes/providers.ts` (throwaway, xóa sau khi xong), `spikes/fixtures/{scene,label-vn,note-50k}.jpg` (ảnh giấy phép mở lấy từ Wikimedia/Openverse, không có mặt người), cập nhật `docs/spikes.md`
 
-- [ ] **👤 Step 1:** Tạo 2 Google Cloud project trong AI Studio: `soi-demo` (key `GEMINI_API_KEY`) và `soi-eval` (key `GEMINI_API_KEY_EVAL`). Tạo Cloudflare API token quyền Workers AI. Tạo key OpenRouter. Đặt cả vào `.env.local`. Chụp 3 ảnh fixture.
-- [ ] **Step 2:** Script dùng AI SDK 7 `generateObject` với schema zod rút gọn `{speech, confidence, unanswerable}` và gửi ảnh `label-vn.jpg` (prompt: "Đọc toàn bộ chữ, giữ dấu") tới:
+- [x] **👤 Step 1:** Tạo 2 Google Cloud project trong AI Studio: `soi-demo` (key `GEMINI_API_KEY`) và `soi-eval` (key `GEMINI_API_KEY_EVAL`). Tạo Cloudflare API token quyền Workers AI. Tạo key OpenRouter. Đặt cả vào `.env.local`. Chụp 3 ảnh fixture.
+- [x] **Step 2:** Script dùng AI SDK 7 `generateObject` với schema zod rút gọn `{speech, confidence, unanswerable}` và gửi ảnh `label-vn.jpg` (prompt: "Đọc toàn bộ chữ, giữ dấu") tới:
   1. `@ai-sdk/google`, model `gemini-3.5-flash-lite`, rồi `gemini-4-hydrogen`;
   2. Cloudflare `@cf/meta/llama-4-scout-17b-16e-instruct` (thử `workers-ai-provider`, không được thì gọi REST);
   3. OpenRouter `google/gemma-4-31b-it:free`.
 
   Mỗi model chạy 5 lần, in latency và output.
-- [ ] **Step 3:** Thử TTS bằng `@google/genai`: `gemini-3.8-flash-lite-tts`, câu tiếng Việt 20 từ, ghi WAV và đo thời gian tới byte đầu (nếu stream được) và tổng. Thử `gemini-transcribe-1` với một file webm/opus 5 s tiếng Việt. Ghi cách gọi đúng (Interactions API hay `generateContent`) vào `docs/spikes.md`.
+- [x] **Step 3:** Thử TTS bằng `@google/genai`: `gemini-3.8-flash-lite-tts`, câu tiếng Việt 20 từ, ghi WAV và đo thời gian tới byte đầu (nếu stream được) và tổng. Thử `gemini-transcribe-1` với một file webm/opus 5 s tiếng Việt. Ghi cách gọi đúng (Interactions API hay `generateContent`) vào `docs/spikes.md`.
 - [ ] **👤 Step 4:** Mở AI Studio → Rate limits của project `soi-demo`, ghi RPM/RPD free của các model đã thử vào `docs/spikes.md`. Nghe file WAV và chấm độ tự nhiên 1–5.
 - [ ] **Step 5:** Kết luận trong `docs/spikes.md`: model vision chính, thứ tự fallback, giá trị mặc định `BUDGET_*` (≈ 80% RPD thấy được), cách gọi TTS/STT, provider nào làm hỏng dấu tiếng Việt. Xóa `spikes/` (giữ ảnh fixture, chuyển sang `e2e/fixtures/`). Commit `docs: provider smoke results`.
 
