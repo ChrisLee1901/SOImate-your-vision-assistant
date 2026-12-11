@@ -95,7 +95,7 @@ Task/step có nhãn 👤 thì dừng lại và hỏi tôi.
   - (d) `SpeechRecognition` / `webkitSpeechRecognition` với `lang='vi-VN'`, in transcript;
   - (e) `navigator.vibrate?.(50)`;
   - (f) một vùng `role="status"` cập nhật sau 1 s, để nghe TalkBack/VoiceOver có đọc không.
-- [ ] **👤 Step 3 (máy thật):** Chạy `pnpm dev:https`, mở bằng IP LAN trên Android Chrome và iPhone Safari, sau đó "Add to Home Screen" và thử lại ở standalone. Ghi mỗi ô: chạy / lỗi gì / hỏi quyền lại không. Bật TalkBack hoặc VoiceOver khi test (f).
-- [ ] **Step 4:** Ghi kết luận: camera mặc định (getUserMedia hay input), giọng vi có trên máy nào, Web Speech vi-VN dùng được ở đâu, iOS standalone có dùng được không. Task 2.x và 3.3 đọc kết luận này. Xóa trang spike. Commit `docs: device spike camera + speech`.
+- [x] **👤 Step 3 (máy thật):** Chạy `pnpm dev:https`, mở bằng IP LAN trên Android Chrome và iPhone Safari, sau đó "Add to Home Screen" và thử lại ở standalone. Ghi mỗi ô: chạy / lỗi gì / hỏi quyền lại không. Bật TalkBack hoặc VoiceOver khi test (f).
+- [x] **Step 4:** Ghi kết luận: camera mặc định (getUserMedia hay input), giọng vi có trên máy nào, Web Speech vi-VN dùng được ở đâu, iOS standalone có dùng được không. Task 2.x và 3.3 đọc kết luận này. Xóa trang spike. Commit `docs: device spike camera + speech`.
 
 ---
