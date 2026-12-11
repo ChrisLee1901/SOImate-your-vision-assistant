@@ -48,3 +48,14 @@ export const budget = {
     return Math.max(0, cap - used);
   },
 };
+
+/** Total vision calls left across providers; null when unknown (no Redis, or it errored). */
+export async function visionLeft(): Promise<number | null> {
+  const parts = await Promise.all(
+    (["gemini", "cloudflare", "openrouter"] as const).map((p) =>
+      budget.left(p, "vision").catch(() => null),
+    ),
+  );
+  const known = parts.filter((n): n is number => n !== null);
+  return known.length ? known.reduce((a, b) => a + b, 0) : null;
+}

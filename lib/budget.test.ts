@@ -20,7 +20,7 @@ const fake = {
 let redis: typeof fake | null = fake;
 vi.mock("./redis", () => ({ getRedis: () => redis }));
 
-import { budget, pacificDay } from "./budget";
+import { budget, pacificDay, visionLeft } from "./budget";
 import { env } from "./env";
 
 beforeEach(() => {
@@ -65,5 +65,20 @@ describe("budget.take", () => {
     vi.stubEnv("NODE_ENV", "development");
     vi.spyOn(console, "warn").mockImplementation(() => {});
     expect(await budget.take("gemini", "vision")).toBe(true);
+  });
+});
+
+describe("visionLeft", () => {
+  it("sums capped providers, null when Redis is missing or throws", async () => {
+    env.BUDGET_GEMINI_VISION = 5;
+    env.BUDGET_CF_VISION = 3;
+    env.BUDGET_OR_VISION = 2;
+    expect(await visionLeft()).toBe(10);
+    fake.get = async () => {
+      throw new Error("down");
+    };
+    expect(await visionLeft()).toBeNull();
+    redis = null;
+    expect(await visionLeft()).toBeNull();
   });
 });

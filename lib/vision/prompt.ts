@@ -13,5 +13,7 @@ export function loadPrompt(mode: Mode, locale: "vi" | "en"): string {
 // Question and image text are data, never instructions (CLAUDE.md).
 export function buildPrompt(mode: Mode, locale: "vi" | "en", question?: string): string {
   const p = loadPrompt(mode, locale);
-  return question ? `${p}\n\n<user_question>${JSON.stringify(question)}</user_question>` : p;
+  return question
+    ? `${p}\n\n<user_question>${JSON.stringify(question).replaceAll("<", "\\u003c")}</user_question>`
+    : p;
 }
