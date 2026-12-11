@@ -12,3 +12,6 @@ eval/data/
 ml/data/
 ml/out/
 .superpowers/
+
+# local dev certs (private keys)
+certificates/
