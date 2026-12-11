@@ -1,0 +1,41 @@
+{
+  "name": "vn-vision-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "dev:https": "next dev --experimental-https",
+    "build": "next build",
+    "start": "next start",
+    "lint": "biome check .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "eval:replay": "node -e \"console.error('eval:replay: not implemented until phase 2');process.exit(1)\"",
+    "eval:live": "node -e \"console.error('eval:live: not implemented until phase 2');process.exit(1)\"",
+    "eval:money": "node -e \"console.error('eval:money: not implemented until phase 4');process.exit(1)\"",
+    "smoke:providers": "node -e \"console.error('smoke:providers: not implemented until task 0.2');process.exit(1)\"",
+    "record": "node -e \"console.error('record: not implemented until phase 2');process.exit(1)\""
+  },
+  "dependencies": {
+    "next": "~16.5.1",
+    "next-intl": "^4.17.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@11.22.0"
+}

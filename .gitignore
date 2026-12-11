@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+.env*
+!.env.example
+.vercel/
+eval/data/
+ml/data/
+ml/out/
+.superpowers/

@@ -48,13 +48,13 @@ Task/step có nhãn 👤 thì dừng lại và hỏi tôi.
 **Interfaces:**
 - Produces: `env` (zod): `GEMINI_API_KEY?`, `CLOUDFLARE_ACCOUNT_ID?`, `CLOUDFLARE_API_TOKEN?`, `OPENROUTER_API_KEY?`, `UPSTASH_REDIS_REST_URL?`, `UPSTASH_REDIS_REST_TOKEN?`, `LANGFUSE_*?`, `DEMO_ONLY: boolean`, `PROVIDERS: 'live' | 'fake'` (mặc định `live`), `NEXT_PUBLIC_SITE_URL`. Scripts: `dev`, `dev:https` (`next dev --experimental-https`), `build`, `start`, `lint` (`biome check .`), `typecheck`, `test`, `e2e`, `eval:replay`, `eval:live`, `eval:money`, `smoke:providers`, `record`.
 
-- [ ] **Step 1:** `git init -b main`. Chạy `pnpm create next-app@16.5 . --ts --app --no-eslint --no-src-dir --import-alias "@/*"`, cài `@biomejs/biome`, `vitest`, `@playwright/test`, `next-intl@4`, `zod@4`. Đặt `"type": "module"` và `"engines": {"node": ">=22"}`.
-- [ ] **Step 2:** Viết `lib/env.test.ts`: `parseEnv({DEMO_ONLY:"1"}).DEMO_ONLY === true`; `parseEnv({PROVIDERS:"fake"})` pass; `parseEnv({PROVIDERS:"x"})` throw kèm message chứa `PROVIDERS`. Chạy test, kỳ vọng FAIL. Implement `parseEnv`, chạy lại, kỳ vọng PASS.
-- [ ] **Step 3:** Dựng next-intl: `defineRouting({locales:['vi','en'], defaultLocale:'vi'})`, middleware trong `proxy.ts`, `<html lang>` theo locale, key `home.title`. Viết `lib/i18n-keys.test.ts`: hai file messages có cùng tập key (đệ quy).
-- [ ] **Step 4:** `e2e/home.spec.ts`: `/` chuyển về `/vi` và thấy `home.title`; `/en` thấy bản tiếng Anh; `html[lang]` đúng.
-- [ ] **Step 5:** `ci.yml`: job `web` chạy `pnpm install --frozen-lockfile`, `lint`, `typecheck`, `test`, `build`, `playwright install --with-deps chromium`, `e2e` (với `next start`, `PROVIDERS=fake`). Job `ci-ok` có `needs: [web]` và `if: always()`, fail nếu có job không `success`. Cache pnpm. Đặt `permissions: contents: read`.
-- [ ] **Step 6:** Tạo `docs/spikes.md` gồm 2 bảng trống (Provider, Thiết bị) để 0.2 và 0.3 điền.
-- [ ] **Step 7:** Chạy cục bộ toàn bộ lệnh ở "Xong khi". Kỳ vọng: pass.
+- [x] **Step 1:** `git init -b main`. Chạy `pnpm create next-app@16.5 . --ts --app --no-eslint --no-src-dir --import-alias "@/*"`, cài `@biomejs/biome`, `vitest`, `@playwright/test`, `next-intl@4`, `zod@4`. Đặt `"type": "module"` và `"engines": {"node": ">=22"}`.
+- [x] **Step 2:** Viết `lib/env.test.ts`: `parseEnv({DEMO_ONLY:"1"}).DEMO_ONLY === true`; `parseEnv({PROVIDERS:"fake"})` pass; `parseEnv({PROVIDERS:"x"})` throw kèm message chứa `PROVIDERS`. Chạy test, kỳ vọng FAIL. Implement `parseEnv`, chạy lại, kỳ vọng PASS.
+- [x] **Step 3:** Dựng next-intl: `defineRouting({locales:['vi','en'], defaultLocale:'vi'})`, middleware trong `proxy.ts`, `<html lang>` theo locale, key `home.title`. Viết `lib/i18n-keys.test.ts`: hai file messages có cùng tập key (đệ quy).
+- [x] **Step 4:** `e2e/home.spec.ts`: `/` chuyển về `/vi` và thấy `home.title`; `/en` thấy bản tiếng Anh; `html[lang]` đúng.
+- [x] **Step 5:** `ci.yml`: job `web` chạy `pnpm install --frozen-lockfile`, `lint`, `typecheck`, `test`, `build`, `playwright install --with-deps chromium`, `e2e` (với `next start`, `PROVIDERS=fake`). Job `ci-ok` có `needs: [web]` và `if: always()`, fail nếu có job không `success`. Cache pnpm. Đặt `permissions: contents: read`.
+- [x] **Step 6:** Tạo `docs/spikes.md` gồm 2 bảng trống (Provider, Thiết bị) để 0.2 và 0.3 điền.
+- [x] **Step 7:** Chạy cục bộ toàn bộ lệnh ở "Xong khi". Kỳ vọng: pass.
 - [ ] **👤 Step 8:** Hỏi người dùng tên repo GitHub (phải thuộc tài khoản cá nhân, vì Vercel Hobby không kết nối repo org). Commit `chore: scaffold next 16 + i18n + ci`.
 
 ### Task 0.2: Smoke test provider (∥ 0.1)
