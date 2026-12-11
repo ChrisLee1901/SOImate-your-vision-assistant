@@ -87,8 +87,8 @@ Task/step có nhãn 👤 thì dừng lại và hỏi tôi.
 - Create: `app/[locale]/spike/page.tsx` (xóa sau phase 0), `components/camera/capture.ts` (giữ lại, dùng ở 3.3)
 - Test: `components/camera/capture.test.ts`
 
-- [ ] **Step 1:** Viết `captureFrame()` và test với canvas giả: ảnh 4000×3000 ra cạnh dài 1024; output là JPEG; `bytes` ≤ 400 KB với ảnh test. EXIF mất vì vẽ lại qua canvas, ghi điều này vào comment.
-- [ ] **Step 2:** Trang spike có các nút:
+- [x] **Step 1:** Viết `captureFrame()` và test với canvas giả: ảnh 4000×3000 ra cạnh dài 1024; output là JPEG; `bytes` ≤ 400 KB với ảnh test. EXIF mất vì vẽ lại qua canvas, ghi điều này vào comment.
+- [x] **Step 2:** Trang spike có các nút:
   - (a) `getUserMedia({video:{facingMode:'environment'}})` + chụp;
   - (b) `<input type="file" accept="image/*" capture="environment">`;
   - (c) liệt kê `speechSynthesis.getVoices()` lọc `vi`, rồi đọc "Năm mươi nghìn đồng";
