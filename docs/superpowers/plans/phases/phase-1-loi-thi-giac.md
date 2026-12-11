@@ -68,10 +68,10 @@ Task/step có nhãn 👤 thì dừng lại và hỏi tôi.
 - Test: `lib/budget.test.ts`, `lib/geo.test.ts`
 
 - [ ] **👤 Step 1:** Xác nhận dùng chung Upstash DB của Én (prefix `soi:`). Chép URL và token vào `.env.local`.
-- [ ] **Step 2:** Test `pacificDay`: `2026-12-12T07:59:00Z` → `2026-12-11`; `08:00Z` → `2026-12-12`. Test `budget.take` với Redis giả (Map): trần 2 thì lần 1–2 `true`, lần 3 `false` và bộ đếm vẫn 2 (đã `DECR`). Thiếu Redis: `NODE_ENV=production` thì `false`, dev thì `true`.
-- [ ] **Step 3:** Test `geoMode`: `DE`, `CH`, `GB`, `NO` → `replay`; `VN`, `US`, `undefined` → `live`.
-- [ ] **Step 4:** Implement các file. `ratelimit` dùng `Ratelimit.slidingWindow(5,'10 m')` và một limiter `(15,'1 d')`; `weight` ăn vào `rate` của `limit()`. Đọc docs `botid` 1.5 (README trên npm) để dùng `checkBotId()` đúng cách. Khi `PROVIDERS=fake`, `verifyHuman` trả `true`.
-- [ ] **Step 5:** Chạy test, kỳ vọng PASS. Commit `feat(guard): ratelimit, daily budget, geo gate, botid`.
+- [x] **Step 2:** Test `pacificDay`: `2026-12-12T07:59:00Z` → `2026-12-11`; `08:00Z` → `2026-12-12`. Test `budget.take` với Redis giả (Map): trần 2 thì lần 1–2 `true`, lần 3 `false` và bộ đếm vẫn 2 (đã `DECR`). Thiếu Redis: `NODE_ENV=production` thì `false`, dev thì `true`.
+- [x] **Step 3:** Test `geoMode`: `DE`, `CH`, `GB`, `NO` → `replay`; `VN`, `US`, `undefined` → `live`.
+- [x] **Step 4:** Implement các file. `ratelimit` dùng `Ratelimit.slidingWindow(5,'10 m')` và một limiter `(15,'1 d')`; `weight` ăn vào `rate` của `limit()`. Đọc docs `botid` 1.5 (README trên npm) để dùng `checkBotId()` đúng cách. Khi `PROVIDERS=fake`, `verifyHuman` trả `true`.
+- [x] **Step 5:** Chạy test, kỳ vọng PASS. Commit `feat(guard): ratelimit, daily budget, geo gate, botid`.
 
 ### Task 1.3: Provider + chuỗi fallback (∥ 1.2 ∥ 1.6)
 

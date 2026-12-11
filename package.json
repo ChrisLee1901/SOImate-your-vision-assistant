@@ -22,6 +22,9 @@
     "record": "node -e \"console.error('record: not implemented until phase 2');process.exit(1)\""
   },
   "dependencies": {
+    "@upstash/ratelimit": "^2.2.4",
+    "@upstash/redis": "^1.41.1",
+    "botid": "^1.5.15",
     "next": "~16.5.1",
     "next-intl": "^4.17.2",
     "react": "^19.3.1",
