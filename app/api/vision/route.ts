@@ -51,7 +51,9 @@ function isImage(b: Buffer) {
 export async function POST(req: Request) {
   // Order (hard rule 4): botid, ratelimit, cheap validation, geo, DEMO_ONLY, chain, replay.
   // Validation sits after ratelimit so malformed floods still count against the IP.
-  if (!(await verifyHuman(req))) return fail("bot_blocked", 403);
+  // verifyHuman throws (BotID outage): fail closed as a bot in production, allow in dev.
+  const human = await verifyHuman(req).catch(() => process.env.NODE_ENV !== "production");
+  if (!human) return fail("bot_blocked", 403);
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   // limiter error (Redis down) -> fail closed to replay: protects the free tiers, user still gets an answer.
@@ -93,10 +95,7 @@ export async function POST(req: Request) {
       const c = await runChain(r);
       return { ...c, confidence: c.result?.confidence ?? "none", provider: c.provider ?? "replay" };
     });
-    if (!out.result || !out.provider)
-      if (!out.result || !out.provider)
-        // all_providers_failed has no Notice code; the replay answer itself is the signal.
-        return replay(out.latencyMs, out.notice === "budget_exhausted" ? out.notice : undefined);
+    if (!out.result || !out.provider) return replay(out.latencyMs, out.notice);
     return reply(
       post(out.result),
       out.provider as VisionResponse["provider"],
@@ -104,6 +103,6 @@ export async function POST(req: Request) {
       await budgetLeft(),
     );
   } catch {
-    return replay(0);
+    return replay(0, "all_providers_failed");
   }
 }

@@ -21,6 +21,7 @@ vi.mock("@/lib/telemetry", async (orig) => {
   return { traceMeta: m.traceMeta, withTrace: m.withTrace };
 });
 
+import enMessages from "@/messages/vi.json";
 import { POST } from "./route";
 
 const IMG = Buffer.concat([
@@ -58,6 +59,7 @@ describe("validation", () => {
       expect(r.status).toBe(400);
       expect(await r.json()).toEqual({ error: "bad_request" });
     }
+    expect(m.limit).toHaveBeenCalledTimes(2); // validation runs after ratelimit
   });
   it("wrong magic bytes -> 400 bad_image", async () => {
     const r = await POST(req({ ...good, image: Buffer.from("GIF89a....").toString("base64") }));
@@ -85,6 +87,28 @@ describe("gates", () => {
     expect(r.status).toBe(403);
     expect(await r.json()).toEqual({ error: "bot_blocked" });
     expect(m.limit).not.toHaveBeenCalled();
+    expect(m.runChain).not.toHaveBeenCalled();
+  });
+  it("verifyHuman throws -> 403 in production, allowed in dev, never 500", async () => {
+    m.verifyHuman.mockRejectedValue(new Error("botid down"));
+    vi.stubEnv("NODE_ENV", "production");
+    const r = await POST(req(good));
+    expect(r.status).toBe(403);
+    vi.stubEnv("NODE_ENV", "development");
+    expect((await POST(req(good))).status).toBe(200);
+    vi.unstubAllEnvs();
+  });
+  it("geo DE + restricted ask question still gets the fixed warning", async () => {
+    const r = await POST(
+      req(
+        { ...good, mode: "ask", locale: "vi", question: "co qua duong duoc khong" },
+        { "x-vercel-ip-country": "DE" },
+      ),
+    );
+    const j = await r.json();
+    expect(j.provider).toBe("replay");
+    expect(j.safety).not.toBe("none");
+    expect(j.speech).toContain(enMessages.safety.navigation);
   });
   it("limit denied -> 429, no chain", async () => {
     m.limit.mockResolvedValue(false);
@@ -140,6 +164,18 @@ describe("live and fallback", () => {
     expect(j.provider).toBe("replay");
     expect(j.notice).toBe("budget_exhausted");
   });
+  it("chain null all_providers_failed -> replay with that notice", async () => {
+    m.runChain.mockResolvedValue({
+      result: null,
+      provider: null,
+      latencyMs: 7,
+      fallbackCount: 3,
+      notice: "all_providers_failed",
+    });
+    const j = await (await POST(req(good))).json();
+    expect(j.provider).toBe("replay");
+    expect(j.notice).toBe("all_providers_failed");
+  });
   it("applies safety on restricted question even if model says none", async () => {
     const j = await (
       await POST(req({ ...good, mode: "ask", locale: "vi", question: "co qua duong duoc khong" }))
@@ -177,7 +213,7 @@ describe("redis failures never 500", () => {
     m.runChain.mockRejectedValue(new Error("boom"));
     const j = await (await POST(req(good))).json();
     expect(j.provider).toBe("replay");
-    expect(j.notice).toBeUndefined();
+    expect(j.notice).toBe("all_providers_failed");
   });
 });
 

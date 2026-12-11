@@ -32,7 +32,13 @@ export const ErrorCode = z.enum([
   "all_providers_failed",
 ]);
 
-export const Notice = z.enum(["geo_replay", "budget_exhausted", "demo_only", "offline"]);
+export const Notice = z.enum([
+  "geo_replay",
+  "budget_exhausted",
+  "demo_only",
+  "offline",
+  "all_providers_failed",
+]);
 
 export const VisionResponse = VisionResult.extend({
   provider: z.enum(["gemini", "cloudflare", "openrouter", "replay", "device"]),
