@@ -1,0 +1,14 @@
+{
+  "id": "placeholder-ask-vi",
+  "scene": "placeholder",
+  "locale": "vi",
+  "mode": "ask",
+  "result": {
+    "speech": "Ví dụ: chiếc bàn màu nâu.",
+    "confidence": "medium",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  },
+  "question": "Cái bàn màu gì?"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "placeholder-ask-en",
+  "scene": "placeholder",
+  "locale": "en",
+  "mode": "ask",
+  "result": {
+    "speech": "Example: the table is brown.",
+    "confidence": "medium",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  },
+  "question": "What color is the table?"
+}

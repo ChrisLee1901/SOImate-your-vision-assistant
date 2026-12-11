@@ -1,0 +1,14 @@
+{
+  "id": "placeholder-read-en",
+  "scene": "placeholder",
+  "locale": "en",
+  "mode": "read",
+  "result": {
+    "speech": "Example: a sheet of paper reading 'Hello'.",
+    "confidence": "medium",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none",
+    "text": "Example: a sheet of paper reading 'Hello'."
+  }
+}

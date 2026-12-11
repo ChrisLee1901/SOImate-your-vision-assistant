@@ -117,7 +117,7 @@ Task/step có nhãn 👤 thì dừng lại và hỏi tôi.
   - `country=DE` thì 200 `provider:'replay'` và `notice:'geo_replay'`;
   - `DEMO_ONLY` thì replay;
   - live OK thì có `provider`, `latencyMs`, `budgetLeft`.
-- [ ] **Step 2:** Test chống rò: spy `console.*` và `withTrace`, rồi assert không chuỗi nào chứa 100 ký tự đầu của base64 ảnh.
+- [x] **Step 2:** Test chống rò: spy `console.*` và `withTrace`, rồi assert không chuỗi nào chứa 100 ký tự đầu của base64 ảnh.
 - [ ] **Step 3:** Implement theo đúng thứ tự Global Constraints. Sau `runChain` thì `applySafety(applyUncertainty(...))`. Header `x-soi-provider`. `maxDuration = 30`. `/api/budget` trả `{vision: number|null}` (tổng `left` của các provider), `Cache-Control: s-maxage=30`.
 - [ ] **Step 4:** Chạy test, kỳ vọng PASS. Chạy `pnpm dev` rồi `curl -X POST localhost:3000/api/vision -d @e2e/fixtures/scene.json`. Kỳ vọng 200. Commit `feat(api): /api/vision with guards, chain, replay`.
 
@@ -135,7 +135,7 @@ Task/step có nhãn 👤 thì dừng lại và hỏi tôi.
   - Ưu tiên ảnh chụp ở Việt Nam, có chữ tiếng Việt. Không có mặt người nhận ra được, không có giấy tờ hay số thẻ (Claude soát bằng mắt).
   - Ảnh "tối/mờ" và "cắt chữ": được phép tự tạo từ ảnh có giấy phép (giảm sáng, blur, crop) và ghi rõ là bản chỉnh sửa.
   - Ghi từng ảnh vào `data/replays/ATTRIBUTION.md` (tác giả, URL, giấy phép, có chỉnh sửa không). Trang Giới thiệu của app hiện phần ghi công này.
-- [ ] **Step 2:** Test `pickReplay`: trả recording khớp `mode` + `locale`; với `ask` thì chọn câu hỏi gần nhất theo từ chung, nếu không có thì câu hỏi đầu tiên của cảnh; luôn trả kết quả (không `null`).
+- [x] **Step 2:** Test `pickReplay`: trả recording khớp `mode` + `locale`; với `ask` thì chọn câu hỏi gần nhất theo từ chung, nếu không có thì câu hỏi đầu tiên của cảnh; luôn trả kết quả (không `null`).
 - [ ] **Step 3:** `scripts/record.ts --scene <id>` gọi `runChain` thật (key demo) cho `describe`, `read` và 2 câu `ask` mỗi locale, ghi JSON. Audio ghi ở 2.1 (Step 5). Chạy cho 10 cảnh. Ước tính khoảng 80 call: nếu RPD thấp thì chia 2 ngày.
 - [ ] **Step 4:** Commit `feat(replay): 10 recorded scenes + picker`.
 
