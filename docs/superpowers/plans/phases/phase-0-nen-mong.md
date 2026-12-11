@@ -55,7 +55,7 @@ Task/step có nhãn 👤 thì dừng lại và hỏi tôi.
 - [x] **Step 5:** `ci.yml`: job `web` chạy `pnpm install --frozen-lockfile`, `lint`, `typecheck`, `test`, `build`, `playwright install --with-deps chromium`, `e2e` (với `next start`, `PROVIDERS=fake`). Job `ci-ok` có `needs: [web]` và `if: always()`, fail nếu có job không `success`. Cache pnpm. Đặt `permissions: contents: read`.
 - [x] **Step 6:** Tạo `docs/spikes.md` gồm 2 bảng trống (Provider, Thiết bị) để 0.2 và 0.3 điền.
 - [x] **Step 7:** Chạy cục bộ toàn bộ lệnh ở "Xong khi". Kỳ vọng: pass.
-- [ ] **👤 Step 8:** Hỏi người dùng tên repo GitHub (phải thuộc tài khoản cá nhân, vì Vercel Hobby không kết nối repo org). Commit `chore: scaffold next 16 + i18n + ci`.
+- [x] **👤 Step 8:** Hỏi người dùng tên repo GitHub (phải thuộc tài khoản cá nhân, vì Vercel Hobby không kết nối repo org). Commit `chore: scaffold next 16 + i18n + ci`.
 
 ### Task 0.2: Smoke test provider (∥ 0.1)
 
