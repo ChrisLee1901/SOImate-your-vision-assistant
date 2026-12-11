@@ -192,7 +192,7 @@ export const VisionResponse = VisionResult.extend({
 3. Không lưu ảnh: không Blob, không Redis. Langfuse chỉ nhận `{sha256, bytes, mode, provider, latency, confidence}`. Có test chặn base64 trong payload trace.
 4. Thông báo Gemini free tier (dữ liệu được dùng và có thể bị người đọc) ở màn hình đầu và trong About. Có nút "Chỉ dùng chế độ trên máy".
 5. Geo gate: `x-vercel-ip-country` thuộc EEA/CH/UK thì cho vào replay và tiền trên máy, có ghi lý do.
-6. Chống lạm dụng: BotID Basic, Upstash ratelimit (8 lượt / 10 phút / IP, 40 / ngày), ngân sách toàn cục theo provider, `DEMO_ONLY=1` làm kill switch.
+6. Chống lạm dụng: BotID Basic, Upstash ratelimit (5 lượt / 10 phút / IP, 15 / ngày), ngân sách toàn cục theo provider, `DEMO_ONLY=1` làm kill switch.
 7. Disclaimer: "Soi có thể sai. Đừng dùng cho việc ảnh hưởng an toàn hay sức khỏe."
 
 ## 11. CI/CD
@@ -228,7 +228,7 @@ Bảng màu và font (do hallmark chốt), câu chữ cụ thể (`design:ux-cop
 6. Gemini Live để ở Phase 8 (tùy chọn).
 7. STT ưu tiên Web Speech API, fallback Gemini Transcribe. Luôn có ô nhập chữ.
 8. Có cài đặt "Đọc bằng screen reader / giọng app" để tránh hai giọng chồng nhau. Mặc định hỏi ở lần đầu.
-9. Ngưỡng ratelimit 8/10 phút, 40/ngày mỗi IP. Ngân sách mặc định như bảng §7.
+9. Ngưỡng ratelimit 5/10 phút, 15/ngày mỗi IP (hạ từ 8/40 vì tổng RPD free chỉ khoảng 560 lượt vision/ngày, xem docs/spikes.md). Ngân sách mặc định như bảng §7.
 10. Dùng chung Upstash DB của Én với prefix `soi:`.
 11. Eval live dùng Google project riêng để CI không ăn quota demo.
 12. Service worker dùng Serwist (theo doc Next.js), không tự viết.

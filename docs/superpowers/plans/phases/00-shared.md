@@ -28,7 +28,7 @@
   - `take()` dùng `INCR`. Nếu kết quả > trần thì `DECR` rồi trả `false`.
   - Trần đọc từ env `BUDGET_*`, mặc định ở spec §7.
   - Thiếu Upstash env: dev cho qua kèm `console.warn`; **production fail-closed** (về replay).
-- **Ratelimit:** sliding window 8 request / 10 phút và 40 / ngày cho mỗi IP, prefix `soi:rl`. TTS và STT dùng chung bucket với vision nhưng nhân hệ số 2 (một lượt dùng thường kèm 1 TTS).
+- **Ratelimit:** sliding window 5 request / 10 phút và 15 / ngày cho mỗi IP, prefix `soi:rl`. TTS và STT dùng chung bucket với vision nhưng nhân hệ số 2 (một lượt dùng thường kèm 1 TTS).
 - **An toàn:**
   - Vùng cấm: `navigation | traffic | medication | food_safety | identity`. `detectRestricted(question, locale)` (từ khóa VI có dấu, không dấu và EN) **hoặc** `result.safety !== 'none'` đều kích hoạt `applySafety()`, hàm này nối câu cảnh báo i18n cố định.
   - `confidence==='low' || unanswerable` thì `applyUncertainty()` chèn câu "không chắc" i18n lên đầu và câu gợi ý từ `retakeHint`.
