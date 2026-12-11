@@ -1,3 +1,11 @@
 {
-  "home": { "title": "Soi: trợ lý thị giác" }
+  "home": { "title": "Soi: trợ lý thị giác" },
+  "uncertain": { "prefix": "Tôi không chắc." },
+  "retake": {
+    "closer": "Hãy đưa máy lại gần hơn rồi chụp lại.",
+    "farther": "Hãy đưa máy ra xa hơn rồi chụp lại.",
+    "more_light": "Hãy thêm ánh sáng rồi chụp lại.",
+    "rotate": "Hãy xoay máy rồi chụp lại.",
+    "hold_still": "Hãy giữ máy thật yên rồi chụp lại."
+  }
 }

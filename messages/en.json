@@ -1,3 +1,11 @@
 {
-  "home": { "title": "Soi: vision assistant" }
+  "home": { "title": "Soi: vision assistant" },
+  "uncertain": { "prefix": "I'm not sure." },
+  "retake": {
+    "closer": "Move the phone closer and try again.",
+    "farther": "Move the phone farther away and try again.",
+    "more_light": "Add more light and try again.",
+    "rotate": "Rotate the phone and try again.",
+    "hold_still": "Hold the phone steady and try again."
+  }
 }

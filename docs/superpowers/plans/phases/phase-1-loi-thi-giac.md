@@ -49,13 +49,13 @@ Task/step có nhãn 👤 thì dừng lại và hỏi tôi.
 
 **Interfaces:** đúng như spec §8 và bảng ở `00-shared.md`. Thêm `VisionRequest = z.object({mode: Mode.exclude(['money']), locale: z.enum(['vi','en']), image: z.string().max(2_100_000), mime: z.enum(['image/jpeg','image/webp']), question: z.string().max(300).optional()})` và refine: `mode==='ask'` thì bắt buộc có `question`.
 
-- [ ] **Step 1:** Test schema: `speech` > 600 ký tự thì fail; `ask` thiếu `question` thì fail; ví dụ hợp lệ thì parse ra đúng.
-- [ ] **Step 2:** Test `applyUncertainty`:
+- [x] **Step 1:** Test schema: `speech` > 600 ký tự thì fail; `ask` thiếu `question` thì fail; ví dụ hợp lệ thì parse ra đúng.
+- [x] **Step 2:** Test `applyUncertainty`:
   - `confidence:'low'` → `speech` bắt đầu bằng `uncertain.prefix` của locale (lấy từ messages) và kết thúc bằng câu `retake.<hint>`;
   - `high` thì giữ nguyên;
   - chạy 2 lần không bị chèn 2 lần (idempotent).
-- [ ] **Step 3:** Implement. Hàm đọc chuỗi từ `messages/*.json` (import JSON tĩnh), không gọi next-intl ở server. Thêm key `uncertain.prefix`, `retake.{closer,farther,more_light,rotate,hold_still}` cho cả 2 locale.
-- [ ] **Step 4:** Chạy test, kỳ vọng PASS. Commit `feat(vision): schema + uncertainty`.
+- [x] **Step 3:** Implement. Hàm đọc chuỗi từ `messages/*.json` (import JSON tĩnh), không gọi next-intl ở server. Thêm key `uncertain.prefix`, `retake.{closer,farther,more_light,rotate,hold_still}` cho cả 2 locale.
+- [x] **Step 4:** Chạy test, kỳ vọng PASS. Commit `feat(vision): schema + uncertainty`.
 
 ### Task 1.2: Ratelimit, ngân sách, geo, BotID (∥ 1.3 ∥ 1.6)
 
