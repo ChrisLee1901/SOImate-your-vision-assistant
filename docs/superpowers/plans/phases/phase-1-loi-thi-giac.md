@@ -86,19 +86,19 @@ Task/step có nhãn 👤 thì dừng lại và hỏi tôi.
 - `runChain(req, providers = defaultProviders(), deps = {budget, now})`. `defaultProviders()` đọc `env.PROVIDERS`: `fake` trả `[fakeProvider]`, còn lại theo thứ tự trong `docs/spikes.md`.
 - `fakeProvider` trả `VisionResult` cố định theo `mode`; nếu `question` chứa `__FAIL__` thì throw (để e2e kiểm fallback).
 
-- [ ] **Step 1:** Test chain với provider giả và `budget` giả:
+- [x] **Step 1:** Test chain với provider giả và `budget` giả:
   1. provider 1 OK thì `fallbackCount 0`;
   2. provider 1 throw thì dùng provider 2 và `fallbackCount 1`;
   3. provider 1 timeout (signal abort sau 12 s, dùng fake timers) thì dùng provider 2;
   4. provider 1 trả JSON sai schema thì dùng provider 2;
   5. `budget.take` false ở provider 1 thì không gọi provider 1;
   6. tất cả lỗi thì `{result:null, notice:'all_providers_failed'}`, hoặc `budget_exhausted` khi mọi `take` đều false.
-- [ ] **Step 2:** Implement `gemini.ts`:
+- [x] **Step 2:** Implement `gemini.ts`:
   - `generateObject({model: google(<id>), schema: VisionResult, messages:[{role:'user', content:[{type:'text', text: prompt}, {type:'image', image: base64, mediaType: mime}]}], abortSignal})`;
   - `read` mode thêm `providerOptions.google.mediaResolution` mức cao (kiểm tên option trong docs `@ai-sdk/google` 4);
   - test bằng `MockLanguageModelV4`.
-- [ ] **Step 3:** Implement `cloudflare.ts` và `openrouter.ts` theo cách đã chốt ở 0.2. Nếu provider không hỗ trợ structured output thì dùng `generateText` + `JSON.parse` + `VisionResult.parse` (`// shortcut:` ghi lý do).
-- [ ] **Step 4:** Implement `chain.ts` (vòng `for` đơn giản, không có class). Chạy test, kỳ vọng PASS. Commit `feat(providers): gemini/cf/openrouter + fallback chain`.
+- [x] **Step 3:** Implement `cloudflare.ts` và `openrouter.ts` theo cách đã chốt ở 0.2. Nếu provider không hỗ trợ structured output thì dùng `generateText` + `JSON.parse` + `VisionResult.parse` (`// shortcut:` ghi lý do).
+- [x] **Step 4:** Implement `chain.ts` (vòng `for` đơn giản, không có class). Chạy test, kỳ vọng PASS. Commit `feat(providers): gemini/cf/openrouter + fallback chain`.
 
 ### Task 1.4: Route `/api/vision` + `/api/budget`
 
