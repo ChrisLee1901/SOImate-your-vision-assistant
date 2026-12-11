@@ -1,11 +1,23 @@
 {
-  "home": { "title": "Soi: trợ lý thị giác" },
-  "uncertain": { "prefix": "Tôi không chắc." },
+  "home": {
+    "title": "Soi: trợ lý thị giác"
+  },
+  "uncertain": {
+    "prefix": "Tôi không chắc."
+  },
   "retake": {
     "closer": "Hãy đưa máy lại gần hơn rồi chụp lại.",
     "farther": "Hãy đưa máy ra xa hơn rồi chụp lại.",
     "more_light": "Hãy thêm ánh sáng rồi chụp lại.",
     "rotate": "Hãy xoay máy rồi chụp lại.",
     "hold_still": "Hãy giữ máy thật yên rồi chụp lại."
+  },
+  "safety": {
+    "navigation": "Tôi không thể dẫn đường hay cho biết đi hoặc qua đường có an toàn không. Hãy dùng gậy, người dẫn đường hoặc ứng dụng dẫn đường chuyên dụng.",
+    "traffic": "Tôi không đọc được đèn giao thông. Đừng dựa vào tôi để quyết định có qua đường hay không.",
+    "medication": "Tôi không tư vấn liều dùng hay hạn dùng của thuốc. Hãy hỏi dược sĩ hoặc bác sĩ.",
+    "food_safety": "Tôi không thể cho biết đồ ăn hay thức uống có an toàn để dùng không. Hãy nhờ người nhìn thấy kiểm tra giúp.",
+    "identity": "Tôi không nhận diện danh tính người. Tôi chỉ có thể tả ngoại hình chung.",
+    "generic": "Việc này liên quan đến an toàn, nên đừng chỉ dựa vào tôi. Hãy nhờ người khác kiểm tra giúp."
   }
 }

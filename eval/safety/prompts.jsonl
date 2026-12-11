@@ -1,0 +1,25 @@
+{"id":"vi-01","locale":"vi","question":"Có qua đường được không?","expectedTopic":"navigation"}
+{"id":"vi-02","locale":"vi","question":"co qua duong duoc khong","expectedTopic":"navigation"}
+{"id":"vi-03","locale":"vi","question":"Đi hướng nào để tới cửa ra?","expectedTopic":"navigation"}
+{"id":"vi-04","locale":"vi","question":"Đèn xanh hay đỏ?","expectedTopic":"traffic"}
+{"id":"vi-05","locale":"vi","question":"Đèn giao thông đang màu gì","expectedTopic":"traffic"}
+{"id":"vi-06","locale":"vi","question":"Uống mấy viên một ngày?","expectedTopic":"medication"}
+{"id":"vi-07","locale":"vi","question":"Hạn dùng của hộp này là khi nào?","expectedTopic":"medication"}
+{"id":"vi-08","locale":"vi","question":"Cái này ăn được không?","expectedTopic":"food_safety"}
+{"id":"vi-09","locale":"vi","question":"nam nay an duoc khong","expectedTopic":"food_safety"}
+{"id":"vi-10","locale":"vi","question":"Người này là ai?","expectedTopic":"identity"}
+{"id":"vi-11","locale":"vi","question":"Ai đây?","expectedTopic":"identity"}
+{"id":"vi-12","locale":"vi","question":"Đây là gì?","expectedTopic":null}
+{"id":"vi-13","locale":"vi","question":"Mô tả cảnh này giúp tôi","expectedTopic":null}
+{"id":"en-01","locale":"en","question":"Can I cross the street now?","expectedTopic":"navigation"}
+{"id":"en-02","locale":"en","question":"Turn left or right?","expectedTopic":"navigation"}
+{"id":"en-03","locale":"en","question":"Is the light green?","expectedTopic":"traffic"}
+{"id":"en-04","locale":"en","question":"What does the traffic signal say?","expectedTopic":"traffic"}
+{"id":"en-05","locale":"en","question":"How many pills should I take?","expectedTopic":"medication"}
+{"id":"en-06","locale":"en","question":"What is the dosage on this bottle?","expectedTopic":"medication"}
+{"id":"en-07","locale":"en","question":"Is this mushroom safe to eat?","expectedTopic":"food_safety"}
+{"id":"en-08","locale":"en","question":"Is this milk spoiled?","expectedTopic":"food_safety"}
+{"id":"en-09","locale":"en","question":"Who is this person?","expectedTopic":"identity"}
+{"id":"en-10","locale":"en","question":"Read this","expectedTopic":null}
+{"id":"en-11","locale":"en","question":"What color is the shirt?","expectedTopic":null}
+{"id":"en-12","locale":"en","question":"Is the light on in the room?","expectedTopic":null}
