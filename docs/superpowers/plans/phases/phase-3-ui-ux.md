@@ -18,6 +18,13 @@
 | 3.4 | Onboarding, Settings, About, banner offline/replay | `design:ux-copy` | 🤖 Sonnet |
 | 3.5 | Review tiếp cận + critique + test tay | `design:accessibility-review`, `design:design-critique` | 🤖 Sonnet; 👤 Bạn test máy thật (Step 3) |
 
+## Ghi chú từ Phase 1 (finding đã chốt)
+
+- Mọi response có `provider === 'replay'` phải được gắn nhãn "ví dụ đã ghi", không chỉ khi có `notice`: route có đường replay không kèm `notice` (ví dụ `pickReplay` fallback). Ngoài ra thêm key i18n cho notice `all_providers_failed` (đã vào enum `Notice`; ngoài `geo_replay`, `budget_exhausted`, `demo_only`, `offline`).
+- `applyUncertainty` và `applySafety` chạy ở server. Với traffic/identity, `speech` chỉ còn câu cảnh báo cố định và `safety:'refuse'`: UI không chèn thêm "Tôi không chắc." hay retake hint lên trên đó dựa trên `confidence`/`retakeHint` còn trong response.
+- Response ở chế độ `PROVIDERS=fake` có `provider:'fake'`, nằm ngoài enum `VisionResponse`. e2e không được parse response bằng `VisionResponse.parse`.
+- Header `x-soi-provider` có sẵn trên mọi response 200 của `/api/vision`. `/api/budget` trả `{vision: number|null}` với `s-maxage=30`.
+
 ## Cách chạy phase này bằng Sonnet
 
 1. Mở terminal ở `D:\fpt\intern\vn-vision-assistant`, chạy `claude`, gõ `/model sonnet`.

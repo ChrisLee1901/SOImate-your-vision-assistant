@@ -16,6 +16,11 @@
 | 7.2 | Sơ đồ kiến trúc + luồng fallback | `diagram-design` | 🤖 Sonnet |
 | 7.3 | Failure modes + demo script + kiểm từ clone sạch | `superpowers:verification-before-completion` | 🤖 Sonnet; 👤 Bạn tập demo (Step 3) |
 
+## Ghi chú từ Phase 1 (finding đã chốt)
+
+- Ảnh replay hiện có 18 cảnh (spec ghi 20; ba ảnh bị bỏ vì lý do riêng tư: mã nhân viên, tên người, biển số). Ghi công đầy đủ ở `data/replays/ATTRIBUTION.md` (không phải `data/ATTRIBUTION.md`): trang About phải hiện nội dung này. Recording hiện 80 file, 10 cảnh đã ghi.
+- Failure modes đã biết (đưa vào `docs/failure-modes.md`): Gemini free hay 503 nên Cloudflare/replay gánh tải; cảnh báo thừa ở nhãn thực phẩm; từ khóa an toàn quá thận trọng ở "đèn xanh" cho đèn bàn, "thuốc lá"; traffic/identity chỉ nhận lời từ chối.
+
 ## Cách chạy phase này bằng Sonnet
 
 1. Mở terminal ở `D:\fpt\intern\vn-vision-assistant`, chạy `claude`, gõ `/model sonnet`.

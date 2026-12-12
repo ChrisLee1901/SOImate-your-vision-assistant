@@ -16,6 +16,14 @@
 | 2.2 | `listen()` (Web Speech) + `/api/stt` (Gemini Transcribe) | 🤖 Sonnet |
 | 2.3 | Chế độ đọc + dừng đọc + cài đặt | 🤖 Sonnet; 👤 Bạn test với TalkBack (Step 3) |
 
+## Ghi chú từ Phase 1 (finding đã chốt)
+
+- TTS free chỉ 10 RPD và RPM 3 (`docs/spikes.md`): `speechSynthesis` của thiết bị là đường chính, Gemini TTS chỉ là nâng cấp hiếm dùng. `BUDGET_GEMINI_TTS` mặc định trong code là 8 (spec §7 ghi 300, chưa sửa).
+- STT chính là `gemini-transcribe-1` (300 RPD). Chưa thử với webm/opus thật từ `MediaRecorder`: kiểm ở 2.2.
+- Route TTS/STT đi theo đúng khuôn `app/api/vision/route.ts`: BotID → ratelimit → validate → geo → DEMO_ONLY → chain. `limit(ip, 2)` cho weight; `limit()`, `budget.*` có thể ném lỗi khi Redis sập, route phải bắt và trả replay chứ không trả 500; `verifyHuman` ném lỗi thì 403 ở production.
+- Câu hỏi STT vẫn đi qua `detectRestricted`. Từ khóa traffic/identity thay cả câu trả lời bằng cảnh báo cố định (xem `applySafety`).
+- Replay hiện chưa có audio (`Recording.audio` tùy chọn). Audio ghi ở 2.1 Step 5; `pnpm record` đã có (`scripts/record.ts`).
+
 ## Cách chạy phase này bằng Sonnet
 
 1. Mở terminal ở `D:\fpt\intern\vn-vision-assistant`, chạy `claude`, gõ `/model sonnet`.
