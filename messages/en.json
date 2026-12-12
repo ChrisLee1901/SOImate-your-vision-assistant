@@ -19,5 +19,13 @@
     "food_safety": "I can't tell whether food or drink is safe to consume. Please ask a sighted person to check.",
     "identity": "I don't identify people. I can only describe general appearance.",
     "generic": "This involves safety, so please don't rely on me alone. Ask someone else to check."
+  },
+  "readout": {
+    "legend": "Who reads the results?",
+    "screenreader": "My screen reader",
+    "screenreader_hint": "TalkBack or VoiceOver reads results. Soi plays no voice.",
+    "app": "Soi's voice",
+    "app_hint": "Soi reads results aloud. Pick this if you don't use a screen reader.",
+    "stop": "Stop reading"
   }
 }
