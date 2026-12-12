@@ -1,0 +1,15 @@
+{
+  "id": "food-table-1-ask-en-1",
+  "scene": "food-table-1",
+  "locale": "en",
+  "mode": "ask",
+  "question": "What is this?",
+  "result": {
+    "speech": "This is a table setting with a plate of cooked food, a bottle of beer, a glass of iced drink, a bowl, and dipping sauces.",
+    "details": "A stainless steel table holds a plate with stir-fried food including vegetables, a green bottle of Bia Viet beer, a glass mug with ice and a light-colored drink, an empty white and blue patterned bowl, a pair of black chopsticks, a small bowl with dark sauce, a small dish with green sauce, and wrapped cutlery. In the background, there is a red container and shelving with glasses.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "caution"
+  }
+}

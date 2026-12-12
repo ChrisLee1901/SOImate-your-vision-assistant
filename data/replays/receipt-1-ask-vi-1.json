@@ -1,0 +1,15 @@
+{
+  "id": "receipt-1-ask-vi-1",
+  "scene": "receipt-1",
+  "locale": "vi",
+  "mode": "ask",
+  "question": "Đây là gì?",
+  "result": {
+    "speech": "Đây là một tờ hóa đơn in từ Berghotel Grosse Scheidegg với tổng số tiền là 54,50 CHF.",
+    "details": "Hóa đơn ghi ngày 30.07.2007 lúc 13:29:17 tại bàn 7/01. Các món gồm 2 ly Latte Macchiato (9,00 CHF), 1 Gloki (5,00 CHF), 1 Schweinschnitzel (22,00 CHF) và 1 Chässpätzli (18,50 CHF). Tổng cộng là 54,50 CHF, tương đương 36,33 EUR. Hóa đơn có thông tin liên hệ và số điện thoại của nhà hàng.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

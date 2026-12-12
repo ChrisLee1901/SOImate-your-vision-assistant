@@ -1,0 +1,14 @@
+{
+  "id": "sign-shop-1-read-vi",
+  "scene": "sign-shop-1",
+  "locale": "vi",
+  "mode": "read",
+  "result": {
+    "speech": "Đây là biển hiệu của quán Thảo, bán bún tái, nạm, chả, giò, bò.",
+    "text": "133\nQuán THẢO\nBÚN TÁI NAM CHẢ GIÒ BÒ\nKính mời",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

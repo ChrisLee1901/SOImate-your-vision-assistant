@@ -1,0 +1,15 @@
+{
+  "id": "bookshelf-1-ask-vi-1",
+  "scene": "bookshelf-1",
+  "locale": "vi",
+  "mode": "ask",
+  "question": "Đây là gì?",
+  "result": {
+    "speech": "Ảnh chụp kệ sách trong cửa hàng.",
+    "details": "Kệ sách có nhiều hàng sách khác nhau, bao gồm sách giáo khoa và sách tham khảo.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

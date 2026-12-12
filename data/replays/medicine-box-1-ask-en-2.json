@@ -1,0 +1,16 @@
+{
+  "id": "medicine-box-1-ask-en-2",
+  "scene": "medicine-box-1",
+  "locale": "en",
+  "mode": "ask",
+  "question": "What does the text say?",
+  "result": {
+    "speech": "The box says \"Panadol 500 mg\" and \"paracetamol\".",
+    "details": "The image shows a box of Panadol 500 mg paracetamol tablets next to two loose white pills and a dark mug of liquid.",
+    "text": "Panadol 500 mg, paracetamol, 30 tablets.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "caution"
+  }
+}

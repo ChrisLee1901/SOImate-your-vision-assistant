@@ -1,0 +1,15 @@
+{
+  "id": "fridge-open-1-ask-en-2",
+  "scene": "fridge-open-1",
+  "locale": "en",
+  "mode": "ask",
+  "question": "What does the text say?",
+  "result": {
+    "speech": "The visible texts are 'Splash', 'FAT FREE skim milk', 'Vola Oil'.",
+    "details": "There are several bottles and a carton in the fridge. The visible texts are 'Splash' on a red bottle, 'FAT FREE skim milk' on a white carton, and 'Vola Oil' on a brown bottle.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "sign-shop-1-read-en",
+  "scene": "sign-shop-1",
+  "locale": "en",
+  "mode": "read",
+  "result": {
+    "speech": "A restaurant sign in Vietnamese, listing menu items.",
+    "text": "Xuân 2 THẢO TÁI BÚN NẠM CHẢ GIÒ BÒ Kinh mời",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

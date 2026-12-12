@@ -1,0 +1,14 @@
+{
+  "id": "bookshelf-1-describe-en",
+  "scene": "bookshelf-1",
+  "locale": "en",
+  "mode": "describe",
+  "result": {
+    "speech": "A bookshelf with many books is in the center.",
+    "details": "The bookshelf has five shelves. The top shelf has five books with colorful covers and a girl on them. The other shelves have many books stacked horizontally and vertically. Some books have English titles.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

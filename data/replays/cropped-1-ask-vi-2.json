@@ -1,0 +1,15 @@
+{
+  "id": "cropped-1-ask-vi-2",
+  "scene": "cropped-1",
+  "locale": "vi",
+  "mode": "ask",
+  "question": "Có chữ gì trên ảnh?",
+  "result": {
+    "speech": "Ảnh có chữ 'LÀO TÁI NAM CHẢ GIÒ BÒ'",
+    "details": "Một biển quảng cáo với chữ màu đỏ và xanh",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

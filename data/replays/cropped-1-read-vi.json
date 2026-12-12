@@ -1,0 +1,14 @@
+{
+  "id": "cropped-1-read-vi",
+  "scene": "cropped-1",
+  "locale": "vi",
+  "mode": "read",
+  "result": {
+    "speech": "Đây là một biển hiệu quán ăn. Các món được liệt kê gồm: Tái, Nạm, Chả, Giò, Bò. Phần đầu của biển hiệu bị cắt mất một phần chữ.",
+    "text": "[Cắt mất chữ đầu]ẢO\nTÁI\nNẠM\nCHẢ\nGIÒ\nBÒ",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

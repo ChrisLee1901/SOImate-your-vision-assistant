@@ -1,0 +1,15 @@
+{
+  "id": "fridge-open-1-ask-en-1",
+  "scene": "fridge-open-1",
+  "locale": "en",
+  "mode": "ask",
+  "question": "What is this?",
+  "result": {
+    "speech": "This is an interior view of a refrigerator filled with various bottles, containers, and a covered pot.",
+    "details": "The image shows the inside of a refrigerator with two main visible shelves. On the top shelf, from left to right, there is a large plastic jug of red V8 Splash juice, a tall glass bottle of hot sauce, a covered pot with foil, and another plastic bottle. On the bottom shelf, there is a bottle of canola oil, another cooking oil bottle, a large jug of fat-free skim milk, a second milk jug, and an amber-colored square bottle.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "caution"
+  }
+}

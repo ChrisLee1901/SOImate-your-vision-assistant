@@ -1,0 +1,15 @@
+{
+  "id": "noodle-pack-1-read-en",
+  "scene": "noodle-pack-1",
+  "locale": "en",
+  "mode": "read",
+  "result": {
+    "speech": "This is a food product label for Indomie Mi Goreng Mi Instan. Some text and the central area are covered, but it lists Indofood as the manufacturer and has a net weight of 85 grams.",
+    "details": "The image shows an Indomie Mi Goreng instant noodle packet with part of the image obscured by a black oval. The visible text indicates it is an instant noodle product produced by PT Indofood CBP Sukses Makmur Tbk with a net weight of 85 grams.",
+    "text": "Indomie Mi Instan Mi Goreng SARAN PENYAJIAN Diproduksi oleh : PT INDOFOOD CBP SUKSES MAKMUR Tbk JAKARTA 14430 - INDONESIA Baik digunakan sebelum / Kode Produksi : (Lihat pada kemasan ini) Bawang Goreng lebih banyak & Lengkap dengan Saus Cabe SNI HALAL BERAT BERSIH/NETTO 85 g BPOM RI MD 240935",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

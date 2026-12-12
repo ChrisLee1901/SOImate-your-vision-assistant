@@ -1,0 +1,14 @@
+{
+  "id": "medicine-box-1-describe-en",
+  "scene": "medicine-box-1",
+  "locale": "en",
+  "mode": "describe",
+  "result": {
+    "speech": "A black mug is in the center. Two white pills are on the left. A box is below.",
+    "details": "The mug contains a dark liquid. The box says Panadol 500 mg and has a green and blue design.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "caution"
+  }
+}

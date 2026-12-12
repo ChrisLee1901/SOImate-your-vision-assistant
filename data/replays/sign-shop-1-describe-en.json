@@ -1,0 +1,14 @@
+{
+  "id": "sign-shop-1-describe-en",
+  "scene": "sign-shop-1",
+  "locale": "en",
+  "mode": "describe",
+  "result": {
+    "speech": "A sign is center. It has a yellow and white background with blue, red, and green text.",
+    "details": "The sign reads 'THAO', 'BUN', 'TÁI', 'NAM', 'CHẢ', 'GIÒ', 'BÒ', and 'Kinh mời'. There are red chairs and tables on a brick sidewalk to the left. A building with a white door and green fence is in the background.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

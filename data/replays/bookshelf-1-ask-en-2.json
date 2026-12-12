@@ -1,0 +1,16 @@
+{
+  "id": "bookshelf-1-ask-en-2",
+  "scene": "bookshelf-1",
+  "locale": "en",
+  "mode": "ask",
+  "question": "What does the text say?",
+  "result": {
+    "speech": "The books on the top shelf are titled Tiếng Việt 123 and Tiếng Việt.",
+    "details": "The topmost shelf features multiple copies of books titled Tiếng Việt 123 with illustrations of a person in traditional dress, and a book titled Tiếng Việt with a lotus flower image. Lower shelves contain books titled Thưc hành tiếng Việt, A Concise Vietnamese Grammar, Modern Vietnamese, and other Vietnamese learning materials.",
+    "text": "Tiếng Việt 123, Tiếng Việt, Thực hành tiếng Việt, A Concise Vietnamese Grammar, Modern Vietnamese, Tiếng Việt Hiện Đại, Tập Đánh Vần Tiếng Việt",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

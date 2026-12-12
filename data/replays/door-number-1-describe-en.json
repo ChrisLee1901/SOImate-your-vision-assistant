@@ -1,0 +1,14 @@
+{
+  "id": "door-number-1-describe-en",
+  "scene": "door-number-1",
+  "locale": "en",
+  "mode": "describe",
+  "result": {
+    "speech": "A door with a number 2054 is in the center.",
+    "details": "The door is cream-colored with a shiny metal handle and a small metal lamp below the number. The number plate has a decorative border.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

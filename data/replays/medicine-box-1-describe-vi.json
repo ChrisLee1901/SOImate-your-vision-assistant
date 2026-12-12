@@ -1,0 +1,14 @@
+{
+  "id": "medicine-box-1-describe-vi",
+  "scene": "medicine-box-1",
+  "locale": "vi",
+  "mode": "describe",
+  "result": {
+    "speech": "Một hộp thuốc Panadol 500 mg ở giữa, hai viên thuốc bên trái và một cốc nước đen phía trên.",
+    "details": "Hộp thuốc màu xanh lá cây và trắng, có chữ Panadol 500 mg. Hai viên thuốc màu trắng hình oval nằm bên trái hộp. Cốc nước màu đen nằm phía trên hộp.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "medicine-box-1-ask-vi-2",
+  "scene": "medicine-box-1",
+  "locale": "vi",
+  "mode": "ask",
+  "question": "Có chữ gì trên ảnh?",
+  "result": {
+    "speech": "Ảnh có hộp thuốc Panadol 500 mg, 2 viên thuốc và 1 cốc nước.",
+    "details": "Hộp thuốc màu trắng và xanh lá, có chữ Panadol 500 mg, bên cạnh có 2 viên thuốc màu trắng và 1 cốc nước màu đen.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

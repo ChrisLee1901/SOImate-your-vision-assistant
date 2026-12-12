@@ -1,0 +1,14 @@
+{
+  "id": "door-number-1-read-en",
+  "scene": "door-number-1",
+  "locale": "en",
+  "mode": "read",
+  "result": {
+    "speech": "Room number sign on a door.",
+    "text": "2054",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

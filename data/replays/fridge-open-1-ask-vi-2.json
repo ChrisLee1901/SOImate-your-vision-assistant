@@ -1,0 +1,15 @@
+{
+  "id": "fridge-open-1-ask-vi-2",
+  "scene": "fridge-open-1",
+  "locale": "vi",
+  "mode": "ask",
+  "question": "Có chữ gì trên ảnh?",
+  "result": {
+    "speech": "Ảnh chụp bên trong tủ lạnh với nhiều chai và hộp đựng thực phẩm.",
+    "details": "Tủ lạnh chứa các chai nước ép, dầu, sữa và các hộp đựng thực phẩm khác. Một nồi được bọc giấy nhôm và một chiếc cán dao màu đỏ được đặt trên khay.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

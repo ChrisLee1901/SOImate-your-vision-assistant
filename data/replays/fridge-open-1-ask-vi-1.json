@@ -1,0 +1,15 @@
+{
+  "id": "fridge-open-1-ask-vi-1",
+  "scene": "fridge-open-1",
+  "locale": "vi",
+  "mode": "ask",
+  "question": "Đây là gì?",
+  "result": {
+    "speech": "Tủ lạnh chứa nhiều loại thực phẩm và đồ uống",
+    "details": "Tủ lạnh có hai kệ. Kệ trên có một chai nước ép màu đỏ, một chai nước có nhãn 'V8 Splash', một chai nước ép hoa quả, một hộp được bọc giấy nhôm, một túi nhựa chứa thực phẩm, một lọ và một hộp bánh mì. Kệ dưới có các chai dầu, một chai sữa không béo, và một chai nước ép màu hổ phách",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

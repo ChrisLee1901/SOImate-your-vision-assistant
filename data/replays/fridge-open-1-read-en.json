@@ -1,0 +1,14 @@
+{
+  "id": "fridge-open-1-read-en",
+  "scene": "fridge-open-1",
+  "locale": "en",
+  "mode": "read",
+  "result": {
+    "speech": "The image shows the inside of a refrigerator with several bottles and containers. Some of the visible text includes V8 Splash, Canola Oil, and Roundy's Fat Free Skim Milk.",
+    "text": "V8 Splash Canola Oil Roundy's Fat Free Skim Milk",
+    "confidence": "medium",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

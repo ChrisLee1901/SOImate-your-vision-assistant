@@ -1,0 +1,14 @@
+{
+  "id": "cropped-1-describe-en",
+  "scene": "cropped-1",
+  "locale": "en",
+  "mode": "describe",
+  "result": {
+    "speech": "A sign is on the left. It has red and green text. The background is a street.",
+    "details": "The sign is white with a green line at the bottom. The red text is partially visible at the top. Below it, there are five lines of green text that read 'Tái', 'Nam', 'Chả', 'Giề', 'Bò'.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

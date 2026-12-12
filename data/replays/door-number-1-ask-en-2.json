@@ -1,0 +1,15 @@
+{
+  "id": "door-number-1-ask-en-2",
+  "scene": "door-number-1",
+  "locale": "en",
+  "mode": "ask",
+  "question": "What does the text say?",
+  "result": {
+    "speech": "The text says 2054.",
+    "details": "The number 2054 is displayed on a plaque above a door handle.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

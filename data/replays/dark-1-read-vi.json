@@ -1,0 +1,14 @@
+{
+  "id": "dark-1-read-vi",
+  "scene": "dark-1",
+  "locale": "vi",
+  "mode": "read",
+  "result": {
+    "speech": "Đây là biển hiệu của nhà hàng Bảo Nam Trân tại 27 Nguyễn Chí Thanh, Đà Nẵng.",
+    "text": "BẢO NAM TRÂN RESTAURANT 27 NGUYỄN CHÍ THANH ĐÀ NẴNG ĐT: 0511.3887515 - 3857889",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

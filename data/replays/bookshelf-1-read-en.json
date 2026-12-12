@@ -1,0 +1,14 @@
+{
+  "id": "bookshelf-1-read-en",
+  "scene": "bookshelf-1",
+  "locale": "en",
+  "mode": "read",
+  "result": {
+    "speech": "This appears to be a bookshelf in a library or bookstore with many Vietnamese language books. The most prominent text is 'Tiếng Việt 123' on several colorful book covers.",
+    "text": "Tiếng Việt 123, Tiếng Việt 123, Tiếng Việt 123, Tiếng Việt 123, Tiếng Việt, D-3-6, Thực hành tiếng Việt, Thực hành tiếng Việt, A Concise Vietnamese Grammar, Tiếng Việt, MODERN VIETNAMESE, TIẾNG VIỆT",
+    "confidence": "medium",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

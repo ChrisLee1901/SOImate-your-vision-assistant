@@ -1,0 +1,14 @@
+{
+  "id": "fridge-open-1-describe-vi",
+  "scene": "fridge-open-1",
+  "locale": "vi",
+  "mode": "describe",
+  "result": {
+    "speech": "Tủ lạnh có nhiều chai và lọ ở hai kệ.",
+    "details": "Kệ trên có một chai nước ép màu đỏ, một chai nước có nhãn 'Splash', một chai nước có nhãn 'Vinafruit', một hộp được bọc giấy nhôm, một túi nhựa chứa rau và một hộp bánh mì. Kệ dưới có các chai dầu, một chai sữa không béo và một chai nước ép màu hổ phách.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

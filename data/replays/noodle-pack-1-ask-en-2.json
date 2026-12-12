@@ -1,0 +1,15 @@
+{
+  "id": "noodle-pack-1-ask-en-2",
+  "scene": "noodle-pack-1",
+  "locale": "en",
+  "mode": "ask",
+  "question": "What does the text say?",
+  "result": {
+    "speech": "The text says Indofood, Mi Instan, Mi Goreng, Indofood CBP Sukses Makmur, Jakarta 14430 Indonesia.",
+    "details": "The packaging has several lines of text. The brand name is Indofood. The product is called Mi Instan and Mi Goreng. The producer is PT Indofood CBP Sukses Makmur Tbk, located in Jakarta 14430 Indonesia. There is also a warning or instruction that says 'sebelum / Kode Produksi : (lihat pada kemasan ini)'. Additionally, there are some certifications and logos, including 'HALAL', 'SNI', and 'BPOM RI MD 24092'.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

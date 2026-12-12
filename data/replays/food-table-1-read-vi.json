@@ -1,0 +1,14 @@
+{
+  "id": "food-table-1-read-vi",
+  "scene": "food-table-1",
+  "locale": "vi",
+  "mode": "read",
+  "result": {
+    "speech": "Ảnh chụp bàn ăn với bia Việt, một đĩa salad và các loại gia vị. Trên bàn còn có một chai bia Bia Việt và một ly bia.",
+    "text": "BIA VIET",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

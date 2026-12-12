@@ -1,0 +1,14 @@
+{
+  "id": "food-table-1-describe-en",
+  "scene": "food-table-1",
+  "locale": "en",
+  "mode": "describe",
+  "result": {
+    "speech": "A plate of stir-fried food with vegetables and seafood sits in the center. A green beer bottle and a mug of iced drink stand beside it.",
+    "details": "The table also features a small bowl of dark sauce, a small bowl of green dipping sauce, an empty bowl, chopsticks, and packaged utensils. In the background, there is a red cooler and stacked glassware.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

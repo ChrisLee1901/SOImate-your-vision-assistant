@@ -1,0 +1,14 @@
+{
+  "id": "dark-1-read-en",
+  "scene": "dark-1",
+  "locale": "en",
+  "mode": "read",
+  "result": {
+    "speech": "This is a restaurant sign for Bao Nam Restaurant at 27 Nguyen Chi Thanh, Da Nang.",
+    "text": "BẢO NAM TRÂN RESTAURANT 27 NGUYỄN CHÍ THANH ĐÀ NẴNG ĐT: 0511. 3887515 - 3857889",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

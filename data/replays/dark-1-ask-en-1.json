@@ -1,0 +1,15 @@
+{
+  "id": "dark-1-ask-en-1",
+  "scene": "dark-1",
+  "locale": "en",
+  "mode": "ask",
+  "question": "What is this?",
+  "result": {
+    "speech": "The image shows a restaurant sign.",
+    "details": "The sign reads 'Bao Nam Dan Restaurant' with an address and phone numbers.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "more_light",
+    "safety": "none"
+  }
+}

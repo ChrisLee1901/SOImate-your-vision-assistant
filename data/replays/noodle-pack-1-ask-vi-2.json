@@ -1,0 +1,15 @@
+{
+  "id": "noodle-pack-1-ask-vi-2",
+  "scene": "noodle-pack-1",
+  "locale": "vi",
+  "mode": "ask",
+  "question": "Có chữ gì trên ảnh?",
+  "result": {
+    "speech": "Trên bao bì có các chữ nổi bật như Indomie, Mi Instan, Mi Goreng, và thông tin sản phẩm như Bawang Goreng lebih banyak & Lengkap dengan Saus Cabe.",
+    "details": "Bao bì mì ăn liền Indomie Mi Goreng có các dòng chữ chính: logo Indomie ở góc trên bên trái, chữ Mi Instan màu trắng trên nền xanh lá, chữ Mi Goreng lớn màu vàng trên nền đỏ. Dưới hình minh họa có dòng chữ màu đỏ 'Bawang Goreng lebih banyak & Lengkap dengan Saus Cabe'. Ở góc dưới bên trái có thông tin nhà sản xuất PT INDOFOOD CBP SUKSES MAKMUR Tbk, JAKARTA 14430 - INDONESIA. Góc dưới bên phải có thông tin trọng lượng BERAT BERSIH/NETTO 85 g, số đăng ký BPOM RI MD 240935..., logo Halal và logo SNI.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

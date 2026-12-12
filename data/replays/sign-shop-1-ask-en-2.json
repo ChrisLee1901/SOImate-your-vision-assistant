@@ -1,0 +1,15 @@
+{
+  "id": "sign-shop-1-ask-en-2",
+  "scene": "sign-shop-1",
+  "locale": "en",
+  "mode": "ask",
+  "question": "What does the text say?",
+  "result": {
+    "speech": "The text on the sign says 'Xuân Thảo Bún Tái Nam Chả Giò Bò Kinh mời'.",
+    "details": "The sign has a yellow and white background with blue, red, and green text. The text reads: 'Xuân' in blue cursive at the top, 'Thảo' in large red letters, 'Bún' in large blue letters, and a list in green letters that says 'Tái', 'Nam', 'Chả', 'Giò', 'Bò'. At the bottom, there is a green stripe with 'Kinh mời' in white cursive.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

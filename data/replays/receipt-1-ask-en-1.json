@@ -1,0 +1,15 @@
+{
+  "id": "receipt-1-ask-en-1",
+  "scene": "receipt-1",
+  "locale": "en",
+  "mode": "ask",
+  "question": "What is this?",
+  "result": {
+    "speech": "This is a printed receipt from Berghotel Grosse Scheidegg for a total of 54.50 Swiss Francs.",
+    "details": "The receipt is from Berghotel Grosse Scheidegg in 3818 Grindelwald, dated 30.07.2007 at 13:29:17. Items listed include two Latte Macchiato for 9.00 CHF, one Gloki for 5.00 CHF, one Schweinschnitzel for 22.00 CHF, and one Chässpätzli for 18.50 CHF. The total is 54.50 CHF.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

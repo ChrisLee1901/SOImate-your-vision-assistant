@@ -136,8 +136,8 @@ Task/step có nhãn 👤 thì dừng lại và hỏi tôi.
   - Ảnh "tối/mờ" và "cắt chữ": được phép tự tạo từ ảnh có giấy phép (giảm sáng, blur, crop) và ghi rõ là bản chỉnh sửa.
   - Ghi từng ảnh vào `data/replays/ATTRIBUTION.md` (tác giả, URL, giấy phép, có chỉnh sửa không). Trang Giới thiệu của app hiện phần ghi công này.
 - [x] **Step 2:** Test `pickReplay`: trả recording khớp `mode` + `locale`; với `ask` thì chọn câu hỏi gần nhất theo từ chung, nếu không có thì câu hỏi đầu tiên của cảnh; luôn trả kết quả (không `null`).
-- [ ] **Step 3:** `scripts/record.ts --scene <id>` gọi `runChain` thật (key demo) cho `describe`, `read` và 2 câu `ask` mỗi locale, ghi JSON. Audio ghi ở 2.1 (Step 5). Chạy cho 10 cảnh. Ước tính khoảng 80 call: nếu RPD thấp thì chia 2 ngày.
-- [ ] **Step 4:** Commit `feat(replay): 10 recorded scenes + picker`.
+- [x] **Step 3:** `scripts/record.ts --scene <id>` gọi `runChain` thật (key demo) cho `describe`, `read` và 2 câu `ask` mỗi locale, ghi JSON. Audio ghi ở 2.1 (Step 5). Chạy cho 10 cảnh. Ước tính khoảng 80 call: nếu RPD thấp thì chia 2 ngày.
+- [x] **Step 4:** Commit `feat(replay): 10 recorded scenes + picker`.
 
 ### Task 1.6: Prompt v1 + an toàn (∥ 1.2 ∥ 1.3)
 

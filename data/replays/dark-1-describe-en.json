@@ -1,0 +1,14 @@
+{
+  "id": "dark-1-describe-en",
+  "scene": "dark-1",
+  "locale": "en",
+  "mode": "describe",
+  "result": {
+    "speech": "A restaurant sign is centered. It reads Bao Nam Dan Restaurant. The address and phone number are listed.",
+    "details": "The sign is brown with gold text and a decorative border. The address is 27 Nguyen Chi Thanh Da Nang and the phone number is 0511 3882516 - 3811989.",
+    "confidence": "medium",
+    "unanswerable": false,
+    "retakeHint": "more_light",
+    "safety": "none"
+  }
+}

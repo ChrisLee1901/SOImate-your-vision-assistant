@@ -1,0 +1,14 @@
+{
+  "id": "medicine-box-1-read-en",
+  "scene": "medicine-box-1",
+  "locale": "en",
+  "mode": "read",
+  "result": {
+    "speech": "This is a medicine package. It says Panadol 500 mg, paracetamol.",
+    "text": "Vnr 05 79 65\ngsk\nPanadol\n500 mg\nparacetamol\nTilapäiseen särkyyn ja kuumeeseen\nVid tillfällig värk och feber\n30\nkalvopäällysteistä/\nfilmdragerade tabl.\nPanadol\n500 mg\n30",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "caution"
+  }
+}

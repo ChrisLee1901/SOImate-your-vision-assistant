@@ -1,0 +1,16 @@
+{
+  "id": "door-number-1-ask-vi-2",
+  "scene": "door-number-1",
+  "locale": "vi",
+  "mode": "ask",
+  "question": "Có chữ gì trên ảnh?",
+  "result": {
+    "speech": "Trên ảnh có biển số phòng ghi chữ 2054.",
+    "details": "Biển số phòng có khung viền trang trí, bên trong ghi số 2054 màu đen trên nền sáng. Phía dưới có tay gõ cửa hình giọt nước và tay nắm cửa bằng kim loại.",
+    "text": "2054",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

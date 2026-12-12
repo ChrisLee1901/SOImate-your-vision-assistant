@@ -1,0 +1,14 @@
+{
+  "id": "bookshelf-1-read-vi",
+  "scene": "bookshelf-1",
+  "locale": "vi",
+  "mode": "read",
+  "result": {
+    "speech": "Ảnh chụp kệ sách trong cửa hàng, nhiều sách giáo khoa và tài liệu tiếng Việt.",
+    "text": "Tiếng Việt 123, Tiếng Việt 123, Tiếng Việt 123, Tiếng Việt 123, Tiếng Việt, Thực hành tiếng Việt, Thực hành tiếng Việt, A Concise Vietnamese Grammar, Tiếng Việt, MODERN VIETNAMESE, TIẾNG VIỆT",
+    "confidence": "medium",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

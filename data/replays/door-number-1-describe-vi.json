@@ -1,0 +1,14 @@
+{
+  "id": "door-number-1-describe-vi",
+  "scene": "door-number-1",
+  "locale": "vi",
+  "mode": "describe",
+  "result": {
+    "speech": "Cửa phòng ở giữa, có số 2054.",
+    "details": "Cửa màu kem, tay nắm cửa bằng kim loại màu vàng. Đèn nhỏ gắn trên cửa.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

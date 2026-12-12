@@ -19,7 +19,7 @@
     "eval:live": "node -e \"console.error('eval:live: not implemented until phase 2');process.exit(1)\"",
     "eval:money": "node -e \"console.error('eval:money: not implemented until phase 4');process.exit(1)\"",
     "smoke:providers": "node -e \"console.error('smoke:providers: not implemented until task 0.2');process.exit(1)\"",
-    "record": "node -e \"console.error('record: not implemented until phase 2');process.exit(1)\""
+    "record": "tsx --env-file=.env.local scripts/record.ts"
   },
   "dependencies": {
     "@upstash/ratelimit": "^2.2.4",

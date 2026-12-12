@@ -1,0 +1,16 @@
+{
+  "id": "cropped-1-ask-en-2",
+  "scene": "cropped-1",
+  "locale": "en",
+  "mode": "ask",
+  "question": "What does the text say?",
+  "result": {
+    "speech": "The sign says TÁI, NẠM, CHẢ, GIÒ, BÒ, with the word CHẢO partially visible at the top.",
+    "details": "The image shows a white vertical sign with large text. At the top, in large red lettering, part of a word is visible, likely CHẢO. Below that, in green lettering, the text reads TÁI, NẠM, CHẢ, GIÒ, BÒ, stacked vertically.",
+    "text": "CHẢO TÁI NẠM CHẢ GIÒ BÒ",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}
