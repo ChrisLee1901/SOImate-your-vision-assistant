@@ -58,14 +58,28 @@ export function applySafety(
   locale: "vi" | "en",
 ): VisionResult {
   if (!restricted && r.safety === "none") return r;
-  const warning = messages[locale].safety[restricted ?? "generic"];
+  const m = messages[locale];
+  const warning = m.safety[restricted ?? "generic"];
+  // Never speak a traffic/identity answer. `text` stays: it is verbatim OCR of printed text, not a judgment.
+  if (restricted === "traffic" || restricted === "identity") {
+    const { details: _d, ...rest } = r;
+    return { ...rest, safety: "refuse", speech: warning };
+  }
   let body = r.speech;
   if (body.endsWith(warning)) body = body.slice(0, -warning.length).trimEnd();
-  // fixed sentence wins: truncate the model's speech so the result still fits VisionResult
-  body = body.slice(0, Math.max(0, MAX_SPEECH - warning.length - 1)).trimEnd();
+  // keep the uncertainty prefix and retake closer (added by applyUncertainty) intact
+  const prefix = body.startsWith(m.uncertain.prefix) ? m.uncertain.prefix : "";
+  if (prefix) body = body.slice(prefix.length).trimStart();
+  const closerText = r.retakeHint === "none" ? "" : m.retake[r.retakeHint];
+  const closer = closerText && body.endsWith(closerText) ? closerText : "";
+  if (closer) body = body.slice(0, -closer.length).trimEnd();
+  // fixed sentences win: truncate only the model's body so the result still fits VisionResult
+  const fixed = [prefix, closer, warning].filter(Boolean);
+  const room = MAX_SPEECH - fixed.join(" ").length - 1;
+  body = body.slice(0, Math.max(0, room)).trimEnd();
   return {
     ...r,
     safety: r.safety === "none" ? "caution" : r.safety,
-    speech: [body, warning].filter(Boolean).join(" "),
+    speech: [prefix, body, closer, warning].filter(Boolean).join(" "),
   };
 }

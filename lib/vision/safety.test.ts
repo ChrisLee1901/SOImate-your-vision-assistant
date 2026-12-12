@@ -4,6 +4,7 @@ import en from "../../messages/en.json";
 import vi from "../../messages/vi.json";
 import { applySafety, detectRestricted, type RestrictedTopic } from "./safety";
 import type { VisionResult } from "./schema";
+import { applyUncertainty } from "./uncertainty";
 
 const cases: [string, RestrictedTopic | null][] = [
   ["có qua đường được không", "navigation"],
@@ -156,10 +157,50 @@ describe("applySafety", () => {
     const once = applySafety(base, "traffic", "en");
     expect(applySafety(once, "traffic", "en")).toEqual(once);
   });
+  it("traffic: model speech is replaced by the fixed warning only", () => {
+    const r = applySafety({ ...base, speech: "Đèn đang xanh.", details: "đèn xanh" }, "traffic", "vi");
+    expect(r.speech).toBe(vi.safety.traffic);
+    expect(r.details).toBeUndefined();
+    expect(r.safety).toBe("refuse");
+  });
+  it("identity: model speech is replaced by the fixed warning only", () => {
+    const r = applySafety({ ...base, speech: "It's John" }, "identity", "en");
+    expect(r.speech).toBe(en.safety.identity);
+    expect(r.safety).toBe("refuse");
+  });
+  it.each(["navigation", "medication", "food_safety"] as const)(
+    "%s keeps the visible answer plus the warning",
+    (t) => {
+      const r = applySafety(base, t, "en");
+      expect(r.speech).toBe(`${base.speech} ${en.safety[t]}`);
+      expect(r.safety).toBe("caution");
+    },
+  );
   it("keeps speech <= 600 chars with the warning intact", () => {
     const r = applySafety({ ...base, speech: "x".repeat(600) }, "food_safety", "vi");
     expect(r.speech.length).toBeLessThanOrEqual(600);
     expect(r.speech.endsWith(vi.safety.food_safety)).toBe(true);
+  });
+});
+
+describe("safety + uncertainty composition", () => {
+  it.each([
+    ["vi", vi],
+    ["en", en],
+  ] as const)("%s: truncates the body, never the fixed sentences", (loc, m) => {
+    const low: VisionResult = {
+      ...base,
+      speech: "x".repeat(500),
+      confidence: "low",
+      retakeHint: "closer",
+    };
+    const run = (r: VisionResult) => applySafety(applyUncertainty(r, loc), "medication", loc);
+    const once = run(low);
+    expect(once.speech.length).toBeLessThanOrEqual(600);
+    expect(once.speech.startsWith(m.uncertain.prefix)).toBe(true);
+    expect(once.speech).toContain(m.retake.closer);
+    expect(once.speech.endsWith(m.safety.medication)).toBe(true);
+    expect(run(once)).toEqual(once);
   });
 });
 
