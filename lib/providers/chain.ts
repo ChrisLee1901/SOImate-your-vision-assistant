@@ -66,7 +66,12 @@ export async function runChain(
         p.describe(req, s),
       );
       return { result, provider: p.id, latencyMs: deps.now() - start, fallbackCount };
-    } catch {
+    } catch (e) {
+      // name + status only: SDK errors carry the request body (base64 image), never log message/cause
+      if (process.env.NODE_ENV !== "production") {
+        const err = e as { name?: string; statusCode?: number; status?: number };
+        console.warn("[chain]", p.id, err?.name, err?.statusCode ?? err?.status);
+      }
       fallbackCount++;
     }
   }

@@ -113,4 +113,16 @@ describe("runChain", () => {
       notice: "budget_exhausted",
     });
   });
+
+  it("warns about failures without leaking the error message (base64 image)", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const b64 = "QUJDREVGRw".repeat(50);
+    const a = prov("gemini", async () => {
+      throw Object.assign(new Error(`request body ${b64}`), { statusCode: 429 });
+    });
+    await runChain(req, [a], deps());
+    expect(warn).toHaveBeenCalledWith("[chain]", "gemini", "Error", 429);
+    expect(JSON.stringify(warn.mock.calls)).not.toContain("QUJDREVGRw");
+    warn.mockRestore();
+  });
 });
