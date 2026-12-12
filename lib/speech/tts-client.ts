@@ -7,7 +7,7 @@ let audio: HTMLAudioElement | undefined;
 export function stopSpeaking() {
   audio?.pause();
   audio = undefined;
-  speechSynthesis.cancel();
+  if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
 }
 
 // Chrome returns [] on first call; wait for voiceschanged, then give up.

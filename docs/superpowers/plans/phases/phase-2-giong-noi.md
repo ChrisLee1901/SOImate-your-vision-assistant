@@ -102,8 +102,9 @@ Task/step có nhãn 👤 thì dừng lại và hỏi tôi.
 - Create: `components/ReadoutSetting.tsx`, `lib/speech/readout.ts` (đọc/ghi localStorage, mặc định `null` = chưa hỏi)
 - Test: `lib/speech/readout.test.ts`
 
-- [ ] **Step 1:** `ReadoutSetting` là radiogroup 2 lựa chọn (nhãn i18n `readout.screenreader`, `readout.app`). Dùng ở Onboarding (3.4) và `/settings`.
+- [x] **Step 1:** `ReadoutSetting` là radiogroup 2 lựa chọn (nhãn i18n `readout.screenreader`, `readout.app`). Dùng ở Onboarding (3.4) và `/settings`.
 - [ ] **Step 2:** Bấm vào vùng kết quả hoặc nút "Dừng" thì `stopSpeaking()`. Chụp ảnh mới cũng dừng câu đang đọc.
+  - Ghi chú: nối dây hoãn sang Task 3.3 (ResultRegion/CaptureButton chưa tồn tại). Key `readout.stop` đã có sẵn trong messages.
 - [ ] **👤 Step 3:** Bật TalkBack. Ở chế độ `screenreader`, xác nhận chỉ nghe TalkBack đọc. Chuyển sang `app` và tắt TalkBack, xác nhận nghe giọng Gemini. Ghi kết quả vào `docs/spikes.md`. Commit `feat(speech): readout mode`.
 
 ---

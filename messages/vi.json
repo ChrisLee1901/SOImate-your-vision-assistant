@@ -19,5 +19,13 @@
     "food_safety": "Tôi không thể cho biết đồ ăn hay thức uống có an toàn để dùng không. Hãy nhờ người sáng mắt kiểm tra giúp.",
     "identity": "Tôi không nhận diện danh tính người. Tôi chỉ có thể tả ngoại hình chung.",
     "generic": "Việc này liên quan đến an toàn, nên đừng chỉ dựa vào tôi. Hãy nhờ người khác kiểm tra giúp."
+  },
+  "readout": {
+    "legend": "Ai sẽ đọc kết quả?",
+    "screenreader": "Trình đọc màn hình của máy",
+    "screenreader_hint": "TalkBack hoặc VoiceOver đọc kết quả. Soi không phát giọng.",
+    "app": "Giọng của Soi",
+    "app_hint": "Soi tự đọc kết quả. Chọn mục này nếu không dùng trình đọc màn hình.",
+    "stop": "Dừng đọc"
   }
 }
