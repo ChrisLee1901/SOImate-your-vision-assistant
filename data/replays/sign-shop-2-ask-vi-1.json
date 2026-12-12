@@ -1,0 +1,15 @@
+{
+  "id": "sign-shop-2-ask-vi-1",
+  "scene": "sign-shop-2",
+  "locale": "vi",
+  "mode": "ask",
+  "question": "Đây là gì?",
+  "result": {
+    "speech": "Ảnh có một con chó nằm trước biển quảng cáo.",
+    "details": "Con chó màu nâu nhạt, nằm sấp, đầu hơi nâng lên. Biển quảng cáo màu xanh lá cây với các dòng chữ: 'BÚN CHẢ' màu xanh, 'N' màu đỏ, 'BÚN CHẢ' màu xanh, 'BUỔI CHIỀU' màu hồng, và 'BÚN BÒ NAM BỘ' màu hồng.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "sign-shop-2-describe-vi",
+  "scene": "sign-shop-2",
+  "locale": "vi",
+  "mode": "describe",
+  "result": {
+    "speech": "Con chó nâu nằm trước biển quảng cáo màu xanh lá.",
+    "details": "Con chó có lông màu nâu, nằm sấp, đầu hơi nâng lên. Biển quảng cáo có chữ màu xanh và đỏ, nền xanh lá.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

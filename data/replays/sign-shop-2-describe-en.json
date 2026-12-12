@@ -1,0 +1,14 @@
+{
+  "id": "sign-shop-2-describe-en",
+  "scene": "sign-shop-2",
+  "locale": "en",
+  "mode": "describe",
+  "result": {
+    "speech": "A dog is lying on the ground in front of a green sign.",
+    "details": "The dog has brown fur and is lying on a concrete surface. The green sign behind it has blue and red text.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sign-shop-2-ask-vi-2",
+  "scene": "sign-shop-2",
+  "locale": "vi",
+  "mode": "ask",
+  "question": "Có chữ gì trên ảnh?",
+  "result": {
+    "speech": "Ảnh có chữ 'BÚN CHẢ', 'BÚN CHẢ', 'BUỔI CHIỀU', 'BÚN BÒ NAM BỘ'.",
+    "details": "Một con chó nâu nằm trước biển quảng cáo màu xanh lá cây.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}
