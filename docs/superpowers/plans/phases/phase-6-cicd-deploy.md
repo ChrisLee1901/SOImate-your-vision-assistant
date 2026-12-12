@@ -17,6 +17,14 @@
 | 6.3 | Preview e2e + Lighthouse CI | 🤖 Sonnet; 👤 Bạn bật bypass và branch protection |
 | 6.4 | Header bảo mật, CSP, CodeQL, Dependabot, kill switch | 🤖 Sonnet; 👤 Bạn bật secret scanning và diễn tập kill switch |
 
+## Ghi chú từ Phase 1 (finding đã chốt)
+
+- CI lint chạy trên LF. Trên Windows (autocrlf) hãy chạy `pnpm biome format --write --line-ending=lf <file>` trước khi push, nếu không `web` fail ở `pnpm lint` (PR #2 từng fail vì lý do này).
+- BotID: README nói không cần `withBotId` trên Vercel, chỉ cần `instrumentation-client.ts` (`initBotId`). Chưa thử trên Vercel thật. Playwright trên preview sẽ bị BotID coi là bot: cần cơ chế bypass (header hoặc `developmentOptions`) hoặc chạy preview với `PROVIDERS=fake`.
+- OpenRouter chưa chạy thật lần nào (model `:free` thường 429): chạy `pnpm smoke:providers`. Cloudflare base URL và việc gửi ảnh qua `@ai-sdk/openai-compatible` mới được chứng minh qua recording.
+- `outputFileTracingIncludes` cho `/api/vision` (data/replays, lib/vision/prompts) đã kiểm bằng `pnpm build`: `route.js.nft.json` có 80 file replay và 3 prompt. Kiểm lại nếu đổi route hoặc thêm đường replay/prompt.
+- Thiếu `GEMINI_API_KEY` thì mỗi request vẫn tốn một đơn vị `budget.take` trước khi provider lỗi. Upstash client đã có timeout 1,5 s và retry 1 lần.
+
 ## Cách chạy phase này bằng Sonnet
 
 1. Mở terminal ở `D:\fpt\intern\vn-vision-assistant`, chạy `claude`, gõ `/model sonnet`.

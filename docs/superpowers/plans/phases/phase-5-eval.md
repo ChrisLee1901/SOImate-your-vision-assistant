@@ -19,6 +19,14 @@
 | 5.5 | Trang `/evals` (skill `dataviz`) | 🤖 Sonnet |
 | 5.6 | Nightly eval có trần cứng | 🤖 Sonnet; 👤 Bạn thêm secrets (Step 2) |
 
+## Ghi chú từ Phase 1 (finding đã chốt)
+
+- Đo tỉ lệ cảnh báo thừa của `safety.generic`/`caution`: khoảng 8/80 replay hiện có `safety:'caution'` (food-table-1, fridge-open-1, medicine-box-1). Nếu cao ở bộ eval thì cân nhắc `describe_v2`/`read_v2` (prompt cũ không sửa đè) để chỉ báo cho nhãn thuốc.
+- `Recording` chưa lưu provider nào trả lời: 80 recording hiện có phần lớn do Cloudflare trả (chưa có log lý do, Gemini từng trả HTTP 503). Đừng gọi replay là output Gemini; cân nhắc thêm trường `provider` tùy chọn khi ghi lại.
+- Còn thiếu: test cho `lib/providers/jsonChat.ts` (bóc code fence, parse zod), test trần 25 giây của `runChain`, test scenario schema-sai thật ở chain (scenario 4 hiện chỉ throw).
+- Không gửi error object của AI SDK vào Langfuse/log: chúng chứa request body, tức base64 ảnh. `lib/providers/chain.ts` chỉ log id, tên lỗi và status ở non-production.
+- `pnpm record` và eval live dùng bộ đếm ngân sách Upstash thật nếu `.env.local` có key; dùng key/Redis riêng cho eval.
+
 ## Cách chạy phase này bằng Sonnet
 
 1. Mở terminal ở `D:\fpt\intern\vn-vision-assistant`, chạy `claude`, gõ `/model sonnet`.
