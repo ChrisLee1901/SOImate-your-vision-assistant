@@ -1,8 +1,11 @@
 // Record live replays for one scene: `pnpm record -- --scene <id>` (needs .env.local keys; ~8 calls, 5 s apart).
 // Writes data/replays/<scene>-<mode>-<locale>[-<n>].json with the RAW chain result (route applies uncertainty/safety at serve time).
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 import { runChain } from "../lib/providers/chain";
 import { RecordingSchema } from "../lib/replay/types";
+import { synthesize } from "../lib/speech/gemini-tts";
+import { limitArg, replayAudioPath, TTS_GAP_MS } from "../lib/speech/system-audio";
 import type { VisionRequest } from "../lib/vision/schema";
 
 const ASK = {
@@ -10,6 +13,9 @@ const ASK = {
   en: ["What is this?", "What does the text say?"],
 } as const;
 const GAP_MS = 5_000;
+// --audio also writes the spoken WAV (throttled, resumable, capped by --limit N: Gemini TTS is 10 RPD).
+const withAudio = process.argv.includes("--audio");
+let audioLeft = limitArg(process.argv);
 
 const scene = process.argv[process.argv.indexOf("--scene") + 1];
 if (!scene || scene.startsWith("--")) throw new Error("usage: pnpm record -- --scene <id>");
@@ -49,5 +55,18 @@ for (const job of jobs) {
   console.log(
     `${scene} ${job.mode} ${job.locale} ${r.provider} ${r.latencyMs}ms ${r.result.confidence}`,
   );
+  const wavPath = replayAudioPath(scene, id);
+  if (withAudio && audioLeft > 0 && !existsSync(wavPath)) {
+    audioLeft--;
+    await new Promise((res) => setTimeout(res, TTS_GAP_MS));
+    const wav = await synthesize(r.result.speech, job.locale).catch(() => null);
+    if (wav) {
+      mkdirSync(dirname(wavPath), { recursive: true });
+      writeFileSync(wavPath, wav);
+    } else {
+      console.log(`FAIL audio ${wavPath}`);
+      failed++;
+    }
+  }
 }
 process.exit(failed ? 1 : 0);

@@ -19,9 +19,11 @@
     "eval:live": "node -e \"console.error('eval:live: not implemented until phase 2');process.exit(1)\"",
     "eval:money": "node -e \"console.error('eval:money: not implemented until phase 4');process.exit(1)\"",
     "smoke:providers": "node -e \"console.error('smoke:providers: not implemented until task 0.2');process.exit(1)\"",
-    "record": "tsx --env-file=.env.local scripts/record.ts"
+    "record": "tsx --env-file=.env.local scripts/record.ts",
+    "gen:audio": "tsx --env-file=.env.local scripts/gen-system-audio.ts"
   },
   "dependencies": {
+    "@google/genai": "^3.9.0",
     "@upstash/ratelimit": "^2.2.4",
     "@upstash/redis": "^1.41.1",
     "botid": "^1.5.15",
@@ -35,7 +37,6 @@
     "@ai-sdk/google": "^4.0.138",
     "@ai-sdk/openai-compatible": "^3.0.104",
     "@biomejs/biome": "^2.6.10",
-    "@google/genai": "^3.9.0",
     "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
