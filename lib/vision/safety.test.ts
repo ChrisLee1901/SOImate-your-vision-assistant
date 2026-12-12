@@ -158,7 +158,11 @@ describe("applySafety", () => {
     expect(applySafety(once, "traffic", "en")).toEqual(once);
   });
   it("traffic: model speech is replaced by the fixed warning only", () => {
-    const r = applySafety({ ...base, speech: "Đèn đang xanh.", details: "đèn xanh" }, "traffic", "vi");
+    const r = applySafety(
+      { ...base, speech: "Đèn đang xanh.", details: "đèn xanh" },
+      "traffic",
+      "vi",
+    );
     expect(r.speech).toBe(vi.safety.traffic);
     expect(r.details).toBeUndefined();
     expect(r.safety).toBe("refuse");
