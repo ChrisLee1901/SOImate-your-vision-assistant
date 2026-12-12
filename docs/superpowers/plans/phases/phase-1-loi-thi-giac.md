@@ -130,7 +130,7 @@ Task/step có nhãn 👤 thì dừng lại và hỏi tôi.
 - Create: `lib/replay/types.ts`, `lib/replay/pick.ts`, `scripts/record.ts`, `data/replays/*.json`, `public/replay/<id>/scene.jpg`
 - Test: `lib/replay/pick.test.ts`
 
-- [ ] **Step 1 (Claude scrape, skill `scrapling-official`):** Lấy 20 cảnh (càng đa dạng càng tốt, mỗi loại 2–3 biến thể sáng/tối/nghiêng/xa/gần): bàn ăn, hộp thuốc, biển hiệu quán, bao bì mì, tờ hóa đơn, cửa phòng có số, tủ lạnh mở, kệ sách, ảnh tối và mờ (để có `low`), ảnh bị cắt chữ.
+- [x] **Step 1 (Claude scrape, skill `scrapling-official`):** Lấy 20 cảnh (càng đa dạng càng tốt, mỗi loại 2–3 biến thể sáng/tối/nghiêng/xa/gần): bàn ăn, hộp thuốc, biển hiệu quán, bao bì mì, tờ hóa đơn, cửa phòng có số, tủ lạnh mở, kệ sách, ảnh tối và mờ (để có `low`), ảnh bị cắt chữ.
   - Ảnh replay được **commit và hiện công khai** trên demo, nên chỉ lấy ảnh có giấy phép cho phép phân phối lại: Wikimedia Commons (CC0 / CC BY / CC BY-SA), Unsplash, Pexels, Openverse. Không lấy ảnh tìm Google không rõ giấy phép.
   - Ưu tiên ảnh chụp ở Việt Nam, có chữ tiếng Việt. Không có mặt người nhận ra được, không có giấy tờ hay số thẻ (Claude soát bằng mắt).
   - Ảnh "tối/mờ" và "cắt chữ": được phép tự tạo từ ảnh có giấy phép (giảm sáng, blur, crop) và ghi rõ là bản chỉnh sửa.
