@@ -85,7 +85,7 @@ export async function POST(req: Request) {
       notice,
     );
 
-  if (allowed === "error") return replay(0);
+  if (allowed === "error") return replay(0, "all_providers_failed");
   if (geoMode(req.headers.get("x-vercel-ip-country") ?? undefined) === "replay")
     return replay(0, "geo_replay");
   if (env.DEMO_ONLY) return replay(0, "demo_only");

@@ -200,7 +200,9 @@ describe("redis failures never 500", () => {
     m.limit.mockRejectedValue(new Error("redis down"));
     const r = await POST(req(good));
     expect(r.status).toBe(200);
-    expect((await r.json()).provider).toBe("replay");
+    const body = await r.json();
+    expect(body.provider).toBe("replay");
+    expect(body.notice).toBe("all_providers_failed");
     expect(m.runChain).not.toHaveBeenCalled();
   });
   it("budgetLeft unavailable -> null", async () => {
