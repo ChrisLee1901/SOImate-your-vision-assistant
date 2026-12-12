@@ -1,0 +1,14 @@
+{
+  "id": "food-table-1-describe-vi",
+  "scene": "food-table-1",
+  "locale": "vi",
+  "mode": "describe",
+  "result": {
+    "speech": "Trên bàn có một chai bia Việt và một đĩa thức ăn ở giữa. Bên cạnh là bát, đũa và cốc nước đá.",
+    "details": "Chai bia Việt màu xanh lá đứng giữa bàn. Phía trước là đĩa đồ xào với cà chua, ớt chuông và hành tây trang trí rau mùi. Bên trái có bát ăn cơm, hai bát nhỏ đựng nước chấm, đôi đũa đen và đĩa đựng khăn giấy, thìa, dĩa. Bên phải là một cốc vại lớn chứa nước vàng nhạt và đá.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "food-table-1-ask-vi-2",
+  "scene": "food-table-1",
+  "locale": "vi",
+  "mode": "ask",
+  "question": "Có chữ gì trên ảnh?",
+  "result": {
+    "speech": "Ảnh có một bàn ăn với các món sau: đĩa thức ăn có tôm, ớt, cà rốt, dưa leo và rau ngổ; một bát nhỏ trang trí xanh trắng; một bát nhỏ nước tương; một chai bia Bia Việt; một ly bia có đá; đũa đen; một túi nhỏ và một nĩa.",
+    "details": "Trên bàn ăn có các món: một đĩa thức ăn chứa tôm, ớt, cà rốt, dưa leo và rau ngổ; một bát nhỏ trang trí hoa văn xanh trắng; một bát nhỏ chứa nước tương; một chai bia xanh trắng đỏ Bia Việt; một ly chứa bia và đá; một đôi đũa đen; một túi nhỏ màu vàng và một nĩa. Ngoài ra, phía sau có một tủ trưng bày nhiều ly rượu và một thùng lạnh màu đỏ.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "bookshelf-1-ask-vi-2",
+  "scene": "bookshelf-1",
+  "locale": "vi",
+  "mode": "ask",
+  "question": "Có chữ gì trên ảnh?",
+  "result": {
+    "speech": "Ảnh chụp kệ sách trong cửa hàng. Các cuốn sách có tựa đề như 'Tiếng Việt 123', 'Thực hành tiếng Việt', 'A Concise Vietnamese Grammar', 'Tiếng Việt', 'Modern Vietnamese', một số cuốn có hình ảnh minh họa.",
+    "details": "Kệ sách có nhiều hàng sách với màu sắc và kích thước khác nhau. Một số sách có hình ảnh minh họa về người phụ nữ cầm ô hoặc đi xe đạp. Các tựa đề sách được in nổi bật trên bìa.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

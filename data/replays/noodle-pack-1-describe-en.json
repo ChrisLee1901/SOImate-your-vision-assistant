@@ -1,0 +1,14 @@
+{
+  "id": "noodle-pack-1-describe-en",
+  "scene": "noodle-pack-1",
+  "locale": "en",
+  "mode": "describe",
+  "result": {
+    "speech": "A package of instant noodles is in the center.",
+    "details": "The package has a red, orange, yellow, and green color scheme. It features a plate of noodles on the right side and text including 'Mi Instan', 'Mi Goreng', and 'Indomie'.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

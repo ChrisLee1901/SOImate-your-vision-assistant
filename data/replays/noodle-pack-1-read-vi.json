@@ -1,0 +1,14 @@
+{
+  "id": "noodle-pack-1-read-vi",
+  "scene": "noodle-pack-1",
+  "locale": "vi",
+  "mode": "read",
+  "result": {
+    "speech": "Đây là bao bì sản phẩm mì ăn liền. Chữ in trên bao bì là 'Mi Goreng'",
+    "text": "maome\nMi Instan\nMi goreng\nDiproduksi oleh :\nPT INDOFOOD CBP SUKSES MAKMUR Tbk\nJAKARTA 14430 - INDONESIA\n\n\nBawang Goreng lebih banyak &\nLengkap dengan Saus Cabe\n\n\nHAL\nID0041000017\nBERAT BERSIH/NETTO: 85 g\nBPOM RI MD 24093",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

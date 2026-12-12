@@ -1,0 +1,15 @@
+{
+  "id": "bookshelf-1-ask-en-1",
+  "scene": "bookshelf-1",
+  "locale": "en",
+  "mode": "ask",
+  "question": "What is this?",
+  "result": {
+    "speech": "This is a bookshelf filled with books, many of which appear to be Vietnamese language textbooks and learning materials.",
+    "details": "The image shows a wooden bookshelf containing multiple shelves of books. The top shelf features several copies of books titled \"Tiếng Việt 123\" and \"Tiếng Việt\". Lower shelves display stacks of books including titles like \"Thực Hành Tiếng Việt\", \"A Concise Vietnamese Grammar\", and \"Modern Vietnamese\", along with other various language learning materials.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

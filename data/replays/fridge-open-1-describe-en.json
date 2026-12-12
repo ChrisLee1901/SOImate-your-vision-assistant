@@ -1,0 +1,14 @@
+{
+  "id": "fridge-open-1-describe-en",
+  "scene": "fridge-open-1",
+  "locale": "en",
+  "mode": "describe",
+  "result": {
+    "speech": "A refrigerator with various food and drink items inside.",
+    "details": "The fridge has two shelves. On the top shelf, there is a red drink bottle, a clear bottle, a foil-covered dish, and other items. On the bottom shelf, there are several bottles and a jug of skim milk.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

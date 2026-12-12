@@ -1,0 +1,14 @@
+{
+  "id": "door-number-1-read-vi",
+  "scene": "door-number-1",
+  "locale": "vi",
+  "mode": "read",
+  "result": {
+    "speech": "Biển số phòng 2054.",
+    "text": "2054",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

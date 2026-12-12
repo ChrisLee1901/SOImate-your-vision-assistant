@@ -1,0 +1,14 @@
+{
+  "id": "dark-1-describe-vi",
+  "scene": "dark-1",
+  "locale": "vi",
+  "mode": "describe",
+  "result": {
+    "speech": "Một biển hiệu nhà hàng ở giữa.",
+    "details": "Biển hiệu màu nâu có chữ vàng và khung trang trí. Nhà hàng tên Bảo Nam Đàn, địa chỉ 27 Nguyễn Chí Thanh, Đà Nẵng. Có số điện thoại 0511.3882516 - 3811989.",
+    "confidence": "medium",
+    "unanswerable": false,
+    "retakeHint": "more_light",
+    "safety": "none"
+  }
+}

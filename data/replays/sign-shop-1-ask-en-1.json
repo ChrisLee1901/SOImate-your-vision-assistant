@@ -1,0 +1,15 @@
+{
+  "id": "sign-shop-1-ask-en-1",
+  "scene": "sign-shop-1",
+  "locale": "en",
+  "mode": "ask",
+  "question": "What is this?",
+  "result": {
+    "speech": "The image shows a restaurant sign and outdoor seating area.",
+    "details": "A sign with Vietnamese text stands in front of a small outdoor seating area with red chairs and tables. The sign has a yellow and white background with blue, red, and green text. The seating area is on a brick sidewalk in front of a building with a white door and a green fence.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

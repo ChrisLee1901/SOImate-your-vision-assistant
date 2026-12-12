@@ -1,0 +1,14 @@
+{
+  "id": "noodle-pack-1-describe-vi",
+  "scene": "noodle-pack-1",
+  "locale": "vi",
+  "mode": "describe",
+  "result": {
+    "speech": "Một gói mì ở giữa bàn.",
+    "details": "Gói mì màu đỏ, xanh lá cây, vàng, cam, trắng. Trên gói có hình mì xào, dĩa, chữ 'Indomie', 'Mi Instan', 'Mi Goreng'.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

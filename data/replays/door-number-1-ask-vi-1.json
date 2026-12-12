@@ -1,0 +1,15 @@
+{
+  "id": "door-number-1-ask-vi-1",
+  "scene": "door-number-1",
+  "locale": "vi",
+  "mode": "ask",
+  "question": "Đây là gì?",
+  "result": {
+    "speech": "Đây là một cánh cửa phòng với biển số 2054, có gắn tay nắm cửa và dụng cụ gõ cửa bằng kim loại.",
+    "details": "Ảnh chụp một cánh cửa màu sáng, bên trên có biển hiệu hình chữ nhật viền hoa văn ghi số \"2054\". Phía dưới biển số là một chiếc vòng gõ cửa bằng kim loại màu đồng. Phía dưới bên phải là ổ khóa điện tử và tay nắm cửa bằng kim loại.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

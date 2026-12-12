@@ -1,0 +1,14 @@
+{
+  "id": "cropped-1-read-en",
+  "scene": "cropped-1",
+  "locale": "en",
+  "mode": "read",
+  "result": {
+    "speech": "This is a sign that reads: TÁI NẠM CHẢ GIÒ BÒ, with the top word partially cut off.",
+    "text": "ẢO\nTÁI\nNẠM\nCHẢ\nGIÒ\nBÒ",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

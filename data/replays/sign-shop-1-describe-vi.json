@@ -1,0 +1,14 @@
+{
+  "id": "sign-shop-1-describe-vi",
+  "scene": "sign-shop-1",
+  "locale": "vi",
+  "mode": "describe",
+  "result": {
+    "speech": "Bảng hiệu quán ăn lớn ở bên phải với dòng chữ Bún Tái Nạm Chả Giò Bò Quán Thảo. Bên trái là không gian quán ăn vỉa hè có bàn ghế nhựa màu đỏ.",
+    "details": "Bảng hiệu có nền trắng và vàng, chữ màu đỏ, xanh dương và xanh lá. Phía xa có vài người đang đứng chuẩn bị đồ ăn và bàn ghế xếp gọn gàng trên vỉa hè.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

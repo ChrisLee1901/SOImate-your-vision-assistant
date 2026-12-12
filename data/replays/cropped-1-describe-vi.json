@@ -1,0 +1,14 @@
+{
+  "id": "cropped-1-describe-vi",
+  "scene": "cropped-1",
+  "locale": "vi",
+  "mode": "describe",
+  "result": {
+    "speech": "Một biển quảng cáo ở bên trái con đường.",
+    "details": "Biển quảng cáo màu trắng, có chữ màu đỏ và xanh lá. Nền sau là một con đường với cây xanh và nhà ở.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

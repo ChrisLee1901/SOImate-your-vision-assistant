@@ -1,0 +1,15 @@
+{
+  "id": "medicine-box-1-ask-en-1",
+  "scene": "medicine-box-1",
+  "locale": "en",
+  "mode": "ask",
+  "question": "What is this?",
+  "result": {
+    "speech": "This image shows a box of Panadol 500 mg tablets, two loose white pills, and a dark mug filled with liquid on a dark surface.",
+    "details": "The image shows a dark grey or black textured countertop with three main items. At the top is a dark brown or black ceramic mug containing a dark liquid. Below the mug to the right is a white and green box labeled Panadol 500 mg paracetamol, indicating a quantity of 30 tablets. To the left of the box are two white, oval-shaped pills lying side by side.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "caution"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sign-shop-2-ask-en-1",
+  "scene": "sign-shop-2",
+  "locale": "en",
+  "mode": "ask",
+  "question": "What is this?",
+  "result": {
+    "speech": "The image shows a dog lying in front of a green sign with Vietnamese text.",
+    "details": "A brown dog is lying on the ground in front of a green sign. The sign has several lines of text in Vietnamese, with some words in blue and others in red. The dog appears to be resting or sleeping.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

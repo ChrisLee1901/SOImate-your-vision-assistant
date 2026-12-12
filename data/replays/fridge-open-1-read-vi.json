@@ -1,0 +1,14 @@
+{
+  "id": "fridge-open-1-read-vi",
+  "scene": "fridge-open-1",
+  "locale": "vi",
+  "mode": "read",
+  "result": {
+    "speech": "Ảnh chụp bên trong tủ lạnh với nhiều chai và hộp đựng thực phẩm, nhãn sản phẩm và bao bì bị che khuất một phần.",
+    "text": "Splas, FAT FREE skim milk",
+    "confidence": "medium",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

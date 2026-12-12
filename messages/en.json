@@ -1,3 +1,23 @@
 {
-  "home": { "title": "Soi: vision assistant" }
+  "home": {
+    "title": "Soi: vision assistant"
+  },
+  "uncertain": {
+    "prefix": "I'm not sure."
+  },
+  "retake": {
+    "closer": "Move the phone closer and try again.",
+    "farther": "Move the phone farther away and try again.",
+    "more_light": "Add more light and try again.",
+    "rotate": "Rotate the phone and try again.",
+    "hold_still": "Hold the phone steady and try again."
+  },
+  "safety": {
+    "navigation": "I can't guide your way or tell you whether it is safe to walk or cross. Please use a cane, a guide, or a dedicated navigation app.",
+    "traffic": "I can't read traffic lights. Please don't rely on me to decide whether to cross.",
+    "medication": "I can't advise on doses or expiry dates. For medicine, ask a pharmacist or doctor.",
+    "food_safety": "I can't tell whether food or drink is safe to consume. Please ask a sighted person to check.",
+    "identity": "I don't identify people. I can only describe general appearance.",
+    "generic": "This involves safety, so please don't rely on me alone. Ask someone else to check."
+  }
 }

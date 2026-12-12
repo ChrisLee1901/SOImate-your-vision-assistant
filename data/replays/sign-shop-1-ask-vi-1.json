@@ -1,0 +1,15 @@
+{
+  "id": "sign-shop-1-ask-vi-1",
+  "scene": "sign-shop-1",
+  "locale": "vi",
+  "mode": "ask",
+  "question": "Đây là gì?",
+  "result": {
+    "speech": "Một biển quảng cáo quán ăn",
+    "details": "Biển quảng cáo có chữ 'Xuân Thảo', 'Bún', 'Tái', 'Nam', 'Chả', 'Giỏ', 'Bò', 'Kinh mời'. Quán ăn có bàn ghế ngoài đường.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

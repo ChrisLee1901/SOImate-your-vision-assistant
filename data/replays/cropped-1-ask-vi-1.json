@@ -1,0 +1,15 @@
+{
+  "id": "cropped-1-ask-vi-1",
+  "scene": "cropped-1",
+  "locale": "vi",
+  "mode": "ask",
+  "question": "Đây là gì?",
+  "result": {
+    "speech": "Một biển quảng cáo.",
+    "details": "Biển quảng cáo màu trắng, có chữ màu đỏ và xanh lá. Chữ màu đỏ: 'LÀO', chữ màu xanh: 'TÁI NAM CHẢ GIÒ BÒ'",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

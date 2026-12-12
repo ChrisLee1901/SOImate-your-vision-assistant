@@ -85,7 +85,7 @@ vn-vision-assistant/
     ocr/tesseract.ts                                # offline read
   i18n/routing.ts  i18n/request.ts  messages/vi.json  messages/en.json
   public/models/vnd-mnv4s-int8.onnx  public/replay/<id>/*.{jpg,wav}  public/audio/*.wav
-  data/replays/<id>.json  data/ATTRIBUTION.md
+  data/replays/<id>.json  data/replays/ATTRIBUTION.md
   scripts/smoke-providers.ts  scripts/record.ts  scripts/fetch-eval-data.ts
   eval/samples/*.json  eval/safety/prompts.jsonl  eval/labels-vn/*.json  eval/run.ts  eval/metrics.ts
        eval/money.ts  eval/replay.test.ts  eval/thresholds.json  eval/results/*.json  eval/data/ (gitignore)
@@ -120,7 +120,7 @@ vn-vision-assistant/
 | `EvalRecord {set, id, provider, mode, prediction: VisionResult, latencyMs, gold}`, `computeMetrics` | `eval/metrics.ts` | 5.1–5.2 | 5.3, 5.5 |
 | `lib/i18n-keys.test.ts` (vi/en cùng tập key) | `lib/` | 0.1 | mọi task thêm key |
 
-Mã lỗi (`ErrorCode`): `bot_blocked`, `rate_limited`, `bad_image`, `bad_audio`, `too_large`, `bad_request`, `all_providers_failed`. Notice (`Notice`, không phải lỗi): `geo_replay`, `budget_exhausted`, `demo_only`, `offline`.
+Mã lỗi (`ErrorCode`): `bot_blocked`, `rate_limited`, `bad_image`, `bad_audio`, `too_large`, `bad_request`, `all_providers_failed`. Notice (`Notice`, không phải lỗi): `geo_replay`, `budget_exhausted`, `demo_only`, `offline`, `all_providers_failed`.
 
 Interface chốt (không thêm option):
 

@@ -1,0 +1,16 @@
+{
+  "id": "sign-shop-1-ask-vi-2",
+  "scene": "sign-shop-1",
+  "locale": "vi",
+  "mode": "ask",
+  "question": "Có chữ gì trên ảnh?",
+  "result": {
+    "speech": "Trên biển hiệu có các dòng chữ: Quán THẢO, BÚN, TÁI NẠM CHẢ GIÒ BÒ và Kính mời.",
+    "details": "Biển hiệu màu vàng và trắng ở góc phải, ghi rõ tên quán là Thảo và bán các món bún tái, nạm, chả, giò, bò. Phía sau biển hiệu là không gian quán ăn vỉa hè với bàn ghế nhựa đỏ.",
+    "text": "Quán THẢO BÚN TÁI NẠM CHẢ GIÒ BÒ Kính mời",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

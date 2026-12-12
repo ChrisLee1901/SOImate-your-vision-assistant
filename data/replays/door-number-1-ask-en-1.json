@@ -1,0 +1,15 @@
+{
+  "id": "door-number-1-ask-en-1",
+  "scene": "door-number-1",
+  "locale": "en",
+  "mode": "ask",
+  "question": "What is this?",
+  "result": {
+    "speech": "The image shows a door with a number 2054 on it.",
+    "details": "The door is cream-colored with a shiny metal handle and a small metal plaque with the number 2054. There is also a small metal light fixture on the door.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

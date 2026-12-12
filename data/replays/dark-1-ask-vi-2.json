@@ -1,0 +1,15 @@
+{
+  "id": "dark-1-ask-vi-2",
+  "scene": "dark-1",
+  "locale": "vi",
+  "mode": "ask",
+  "question": "Có chữ gì trên ảnh?",
+  "result": {
+    "speech": "Bảo Nam Đan Restaurant, 27 Nguyễn Chí Thanh Đà Nẵng, điện thoại 0511.3882516 - 3811989",
+    "details": "Một biển hiệu nhà hàng màu nâu với chữ màu vàng",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "more_light",
+    "safety": "none"
+  }
+}

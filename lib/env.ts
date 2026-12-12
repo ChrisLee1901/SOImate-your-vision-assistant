@@ -5,6 +5,8 @@ const flag = z
   .default("0")
   .transform((v) => v === "1" || v === "true");
 
+const cap = (n: number) => z.coerce.number().int().nonnegative().default(n);
+
 const schema = z.object({
   GEMINI_API_KEY: z.string().optional(),
   CLOUDFLARE_ACCOUNT_ID: z.string().optional(),
@@ -15,6 +17,12 @@ const schema = z.object({
   LANGFUSE_PUBLIC_KEY: z.string().optional(),
   LANGFUSE_SECRET_KEY: z.string().optional(),
   LANGFUSE_BASE_URL: z.string().optional(),
+  // Daily caps, about 80% of free RPD (docs/spikes.md).
+  BUDGET_GEMINI_VISION: cap(400),
+  BUDGET_GEMINI_STT: cap(240),
+  BUDGET_GEMINI_TTS: cap(8),
+  BUDGET_CF_VISION: cap(120),
+  BUDGET_OR_VISION: cap(40),
   DEMO_ONLY: flag,
   PROVIDERS: z.enum(["live", "fake"]).default("live"),
   NEXT_PUBLIC_SITE_URL: z.string().url().default("http://localhost:3000"),

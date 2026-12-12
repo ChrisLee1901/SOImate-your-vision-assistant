@@ -1,0 +1,15 @@
+{
+  "id": "cropped-1-ask-en-1",
+  "scene": "cropped-1",
+  "locale": "en",
+  "mode": "ask",
+  "question": "What is this?",
+  "result": {
+    "speech": "The sign has red and green text on a white background.",
+    "details": "The sign is white with red and green text. The red text is partially visible, showing a large letter 'L' and 'AO'. The green text reads 'Tái Nam Chả Giò Bò'.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

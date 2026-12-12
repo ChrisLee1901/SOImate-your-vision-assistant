@@ -1,0 +1,15 @@
+{
+  "id": "sign-shop-2-ask-en-2",
+  "scene": "sign-shop-2",
+  "locale": "en",
+  "mode": "ask",
+  "question": "What does the text say?",
+  "result": {
+    "speech": "The text says 'Bun Cha', 'Bun Cha', 'Buoi Chieu', and 'Bun Bo Nam Bo'.",
+    "details": "The image shows a green sign with several lines of text. The top line reads 'BUN CHA' in blue letters, with a red 'N' to the right. The second line reads 'BUN CHA' in blue letters. The third line reads 'BUOI CHIEU' in red letters. The fourth line is partially visible and reads 'BUN BO NAM BO' in red letters.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

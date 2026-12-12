@@ -1,0 +1,14 @@
+{
+  "id": "sign-shop-2-read-en",
+  "scene": "sign-shop-2",
+  "locale": "en",
+  "mode": "read",
+  "result": {
+    "speech": "This is a green sign that reads Bún Chả, Buổi Chiều, and Bún Bò Nam Bộ.",
+    "text": "BÚN CHẢ BÚN CHẢ BUỔI CHIỀU BÚN BÒ NAM BỘ",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "food-table-1-ask-en-2",
+  "scene": "food-table-1",
+  "locale": "en",
+  "mode": "ask",
+  "question": "What does the text say?",
+  "result": {
+    "speech": "The text says Bia Viet.",
+    "details": "There is a green bottle with a red and white label that says Bia Viet. There is also a blue and white logo on a cooler that says Tiger and Lager Beer.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

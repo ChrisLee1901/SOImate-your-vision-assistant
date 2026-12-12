@@ -1,0 +1,15 @@
+{
+  "id": "medicine-box-1-ask-vi-1",
+  "scene": "medicine-box-1",
+  "locale": "vi",
+  "mode": "ask",
+  "question": "Đây là gì?",
+  "result": {
+    "speech": "Ảnh có một hộp thuốc Panadol 500 mg, hai viên thuốc và một cốc nước.",
+    "details": "Hộp thuốc màu trắng và xanh lá, có chữ Panadol 500 mg. Hai viên thuốc màu trắng nằm cạnh hộp. Cốc nước màu đen, không rõ loại nước.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

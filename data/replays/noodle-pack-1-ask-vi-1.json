@@ -1,0 +1,15 @@
+{
+  "id": "noodle-pack-1-ask-vi-1",
+  "scene": "noodle-pack-1",
+  "locale": "vi",
+  "mode": "ask",
+  "question": "Đây là gì?",
+  "result": {
+    "speech": "Một gói mì ăn liền Indomie Mi Goreng.",
+    "details": "Gói mì có nền màu trắng, với các dải màu đỏ, cam, vàng, xanh lá cây. Trên gói có hình một đĩa mì với rau và một cái dĩa. Các chữ 'Indomie', 'Mi Instan', 'Mi Goreng' được in nổi bật.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

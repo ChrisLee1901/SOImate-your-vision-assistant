@@ -1,0 +1,15 @@
+{
+  "id": "food-table-1-ask-vi-1",
+  "scene": "food-table-1",
+  "locale": "vi",
+  "mode": "ask",
+  "question": "Đây là gì?",
+  "result": {
+    "speech": "Trên bàn có một đĩa món xào, một chai bia Việt, một cốc nước đá, một bát trắng, một đôi đũa và các bát gia vị nhỏ.",
+    "details": "Ảnh chụp một bàn ăn bằng inox trong quán ăn. Ở góc phải phía trước có một đĩa thức ăn xào rau củ như cà chua, dưa chuột và hành tây. Phía sau đĩa là một chai bia xanh nhãn Bia Việt đứng thẳng. Bên cạnh là một cốc thủy tinh có quai chứa nước uống màu vàng nhạt và đá viên. Phía trước bên trái có một bát ăn cơm bằng sứ trắng viền xanh, một đôi đũa đen đặt song song, hai bát nhỏ đựng nước chấm màu tối và màu xanh, cùng một đĩa nhỏ đựng khăn giấy và thìa dĩa. Phía sau bàn có thêm kệ kính đựng cốc và thùng nhựa màu đỏ.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "caution"
+  }
+}

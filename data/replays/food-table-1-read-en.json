@@ -1,0 +1,14 @@
+{
+  "id": "food-table-1-read-en",
+  "scene": "food-table-1",
+  "locale": "en",
+  "mode": "read",
+  "result": {
+    "speech": "It is a beer bottle label that reads BIA VIỆT.",
+    "text": "BIA VIỆT",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "noodle-pack-1-ask-en-1",
+  "scene": "noodle-pack-1",
+  "locale": "en",
+  "mode": "ask",
+  "question": "What is this?",
+  "result": {
+    "speech": "This is a package of instant noodles.",
+    "details": "The package is red, green, yellow, and blue with a photo of noodles on a plate with a fork. The brand name is 'Indomie' and the product name is 'Mi Goreng'.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

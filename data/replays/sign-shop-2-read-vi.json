@@ -1,0 +1,14 @@
+{
+  "id": "sign-shop-2-read-vi",
+  "scene": "sign-shop-2",
+  "locale": "vi",
+  "mode": "read",
+  "result": {
+    "speech": "Đây là biển hiệu. Chữ trên biển là 'BÚN CHÁ N BÚN CHẢ BUỔI CHIỀU BÚN BÒ NAM BỘ'",
+    "text": "BÚN CHÁ N BÚN CHẢ BUỔI CHIỀU BÚN BÒ NAM BỘ",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

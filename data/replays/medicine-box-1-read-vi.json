@@ -1,0 +1,14 @@
+{
+  "id": "medicine-box-1-read-vi",
+  "scene": "medicine-box-1",
+  "locale": "vi",
+  "mode": "read",
+  "result": {
+    "speech": "Đây là hộp thuốc Panadol 500 mg.",
+    "text": "Vnr 05 79 65 GSK Panadol 500 mg paracetamol Tilapäiseen särkyyn ja kuumeeseen Vid tillfällig värk och feber 30 kalvopäällysteistä/ filmdragerade tabl. Panadol 500 mg 30",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "caution"
+  }
+}

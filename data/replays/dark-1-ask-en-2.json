@@ -1,0 +1,15 @@
+{
+  "id": "dark-1-ask-en-2",
+  "scene": "dark-1",
+  "locale": "en",
+  "mode": "ask",
+  "question": "What does the text say?",
+  "result": {
+    "speech": "The text says Bao Nam Dan Restaurant, 27 Nguyen Chi Thanh Da Nang, and some phone numbers.",
+    "details": "The sign reads 'Bao Nam Dan Restaurant' in large letters, with '27 NGUYEN CH THANH DA NANG' and 'DT: 05113 883 516 - 381 9889' written below.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "more_light",
+    "safety": "none"
+  }
+}

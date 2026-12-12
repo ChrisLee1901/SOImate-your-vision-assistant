@@ -1,0 +1,14 @@
+{
+  "id": "bookshelf-1-describe-vi",
+  "scene": "bookshelf-1",
+  "locale": "vi",
+  "mode": "describe",
+  "result": {
+    "speech": "Kệ sách ở giữa, chứa nhiều sách giáo khoa tiếng Việt.",
+    "details": "Các cuốn sách có màu sắc và bìa đa dạng. Một số cuốn có hình ảnh người phụ nữ cầm ô.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "none",
+    "safety": "none"
+  }
+}

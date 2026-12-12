@@ -1,0 +1,15 @@
+{
+  "id": "dark-1-ask-vi-1",
+  "scene": "dark-1",
+  "locale": "vi",
+  "mode": "ask",
+  "question": "Đây là gì?",
+  "result": {
+    "speech": "Một biển hiệu nhà hàng.",
+    "details": "Biển hiệu màu nâu, có chữ 'Bảo Nam Đàn Restaurant' màu vàng, địa chỉ '27 Nguyễn Chí Thanh Đà Nẵng' và số điện thoại.",
+    "confidence": "high",
+    "unanswerable": false,
+    "retakeHint": "more_light",
+    "safety": "none"
+  }
+}
