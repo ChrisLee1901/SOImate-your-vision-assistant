@@ -164,6 +164,44 @@ describe("cancel", () => {
     expect(track.stop).toHaveBeenCalled();
     expect(fetchMock).not.toHaveBeenCalled();
   });
+  it("abort while getUserMedia is pending rejects AbortError and releases the stream", async () => {
+    setSR(false);
+    let grant: (s: unknown) => void = () => {};
+    vi.stubGlobal("navigator", {
+      mediaDevices: { getUserMedia: () => new Promise((r) => (grant = r)) },
+    });
+    const c = new AbortController();
+    const p = listen("vi", { signal: c.signal });
+    const assertion = expect(p).rejects.toMatchObject({ name: "AbortError" });
+    c.abort();
+    grant({ getTracks: () => [track] });
+    await assertion;
+    expect(track.stop).toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+  it("MediaRecorder constructor throwing releases the stream and rejects", async () => {
+    setSR(false);
+    vi.stubGlobal(
+      "MediaRecorder",
+      class {
+        static isTypeSupported = () => true;
+        constructor() {
+          throw new Error("boom");
+        }
+      },
+    );
+    await expect(listen("vi")).rejects.toThrow("boom");
+    expect(track.stop).toHaveBeenCalled();
+  });
+  it("recorder error rejects instead of hanging", async () => {
+    setSR(false);
+    const p = listen("vi");
+    const assertion = expect(p).rejects.toThrow("recorder_error");
+    await vi.advanceTimersByTimeAsync(0);
+    (FakeMR.last as unknown as { onerror: () => void }).onerror();
+    await assertion;
+    expect(track.stop).toHaveBeenCalled();
+  });
   it("already aborted rejects immediately", async () => {
     await expect(listen("vi", { signal: AbortSignal.abort() })).rejects.toMatchObject({
       name: "AbortError",

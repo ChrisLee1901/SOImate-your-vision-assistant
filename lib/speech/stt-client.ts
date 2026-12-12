@@ -14,11 +14,8 @@ let stopCurrent: (() => void) | undefined;
 export const stopListening = () => stopCurrent?.();
 
 // `end` finishes gracefully (result delivered); abort is wired by the caller through signal.
+// Callers check signal.aborted before calling.
 function session(o: ListenOptions, end: () => void, abort: () => void): () => void {
-  if (o.signal?.aborted) {
-    abort();
-    return () => {};
-  }
   const t = setTimeout(end, MAX_MS);
   const onAbort = () => abort();
   o.signal?.addEventListener("abort", onAbort);
@@ -86,31 +83,42 @@ const FALLBACK_ERRORS = ["not-allowed", "language-not-supported"];
 
 async function viaRecorder(locale: "vi" | "en", o: ListenOptions): Promise<string> {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-  const mime = ["audio/webm;codecs=opus", "audio/mp4"].find((m) =>
-    MediaRecorder.isTypeSupported(m),
-  );
-  const rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+  const release = () => {
+    for (const t of stream.getTracks()) t.stop(); // no stuck mic indicator
+  };
+  let rec: MediaRecorder;
+  let done = () => {};
   const chunks: Blob[] = [];
   let aborted = false;
-  const stopped = new Promise<void>((resolve) => {
-    rec.onstop = () => resolve();
-  });
-  rec.ondataavailable = (e) => chunks.push(e.data);
-  const done = session(
-    o,
-    () => rec.state !== "inactive" && rec.stop(),
-    () => {
-      aborted = true;
-      if (rec.state !== "inactive") rec.stop();
-    },
-  );
-  rec.start();
-  await stopped;
-  for (const t of stream.getTracks()) t.stop(); // no stuck mic indicator
-  done();
+  try {
+    // Cancelled while the permission prompt was open.
+    if (o.signal?.aborted) throw abortError();
+    const mime = ["audio/webm;codecs=opus", "audio/mp4"].find((m) =>
+      MediaRecorder.isTypeSupported(m),
+    );
+    rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+    const stopped = new Promise<void>((resolve, reject) => {
+      rec.onstop = () => resolve();
+      rec.onerror = () => reject(new Error("recorder_error"));
+    });
+    rec.ondataavailable = (e) => chunks.push(e.data);
+    done = session(
+      o,
+      () => rec.state !== "inactive" && rec.stop(),
+      () => {
+        aborted = true;
+        if (rec.state !== "inactive") rec.stop();
+      },
+    );
+    rec.start();
+    await stopped;
+  } finally {
+    release();
+    done();
+  }
   if (aborted) throw abortError();
 
-  const blob = new Blob(chunks, { type: rec.mimeType || mime });
+  const blob = new Blob(chunks, { type: rec.mimeType });
   const bytes = new Uint8Array(await blob.arrayBuffer());
   // shortcut: base64 via btoa on 300 KB max, fine; chunk it if the cap ever grows.
   let bin = "";
