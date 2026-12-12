@@ -25,6 +25,7 @@ export const VisionResult = z.object({
 export const ErrorCode = z.enum([
   "bot_blocked",
   "rate_limited",
+  "budget_exhausted",
   "bad_image",
   "bad_audio",
   "too_large",

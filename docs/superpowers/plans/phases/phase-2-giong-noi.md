@@ -78,7 +78,7 @@ Task/step có nhãn 👤 thì dừng lại và hỏi tôi.
 - Create: `lib/speech/stt-client.ts`, `app/api/stt/route.ts`
 - Test: `lib/speech/stt-client.test.ts`, `app/api/stt/route.test.ts`
 
-- [ ] **Step 1:** Route `/api/stt`:
+- [x] **Step 1:** Route `/api/stt`:
   - cổng như vision;
   - body `{audio base64 ≤ 300 KB, mime, locale}`;
   - kiểm magic bytes webm (`1A 45 DF A3`), mp4 (`ftyp` ở offset 4) và wav (`RIFF`);
@@ -86,12 +86,12 @@ Task/step có nhãn 👤 thì dừng lại và hỏi tôi.
   - trả `{text}`.
 
   Hết ngân sách thì 429 `budget_exhausted`. Test với mock.
-- [ ] **Step 2:** `listen()`:
+- [x] **Step 2:** `listen()`:
   - Web Speech có (theo kết luận 0.3) thì dùng `lang` `vi-VN`/`en-US`, `interimResults:false`, timeout 15 s;
   - không có hoặc lỗi `not-allowed` / `language-not-supported` thì `MediaRecorder` (ưu tiên `audio/webm;codecs=opus`, iOS dùng `audio/mp4`), tự dừng sau 15 s hoặc khi bấm lại, rồi POST `/api/stt`.
 
   Trả chuỗi đã `normalize('NFC')`.
-- [ ] **Step 3:** Test với mock `SpeechRecognition`, `MediaRecorder`, `fetch`: nhánh Web Speech OK; nhánh fallback; huỷ giữa chừng thì reject `AbortError`. Commit `feat(speech): stt via web speech + gemini transcribe`.
+- [x] **Step 3:** Test với mock `SpeechRecognition`, `MediaRecorder`, `fetch`: nhánh Web Speech OK; nhánh fallback; huỷ giữa chừng thì reject `AbortError`. Commit `feat(speech): stt via web speech + gemini transcribe`.
 
 ### Task 2.3: Chế độ đọc
 

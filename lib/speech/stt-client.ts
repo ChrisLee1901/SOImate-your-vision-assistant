@@ -1,0 +1,144 @@
+export type ListenState = "listening" | "stopped";
+export type ListenOptions = {
+  /** Abort rejects with AbortError and discards audio. */
+  signal?: AbortSignal;
+  /** Mic indicator hook for the UI (a11y: never rely on the browser's dot alone). */
+  onState?: (s: ListenState) => void;
+};
+
+const MAX_MS = 15_000;
+const abortError = () => new DOMException("listen aborted", "AbortError");
+
+let stopCurrent: (() => void) | undefined;
+/** "Press again to stop": ends the current listen() early and still returns what was heard. */
+export const stopListening = () => stopCurrent?.();
+
+// `end` finishes gracefully (result delivered); abort is wired by the caller through signal.
+function session(o: ListenOptions, end: () => void, abort: () => void): () => void {
+  if (o.signal?.aborted) {
+    abort();
+    return () => {};
+  }
+  const t = setTimeout(end, MAX_MS);
+  const onAbort = () => abort();
+  o.signal?.addEventListener("abort", onAbort);
+  stopCurrent = end;
+  o.onState?.("listening");
+  return () => {
+    clearTimeout(t);
+    o.signal?.removeEventListener("abort", onAbort);
+    if (stopCurrent === end) stopCurrent = undefined;
+    o.onState?.("stopped");
+  };
+}
+
+// Not in lib.dom: only the members used here.
+type SR = {
+  lang: string;
+  interimResults: boolean;
+  onresult:
+    | ((e: { resultIndex: number; results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void)
+    | null;
+  onerror: ((e: { error: string }) => void) | null;
+  onend: (() => void) | null;
+  start(): void;
+  stop(): void;
+  abort(): void;
+};
+const recognitionCtor = (): (new () => SR) | undefined =>
+  (globalThis as { SpeechRecognition?: new () => SR; webkitSpeechRecognition?: new () => SR })
+    .SpeechRecognition ??
+  (globalThis as { webkitSpeechRecognition?: new () => SR }).webkitSpeechRecognition;
+
+function viaWebSpeech(Ctor: new () => SR, locale: "vi" | "en", o: ListenOptions): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const rec = new Ctor();
+    rec.lang = locale === "vi" ? "vi-VN" : "en-US";
+    rec.interimResults = false;
+    let text = "";
+    let failure: Error | undefined;
+    let aborted = false;
+    const done = session(
+      o,
+      () => rec.stop(),
+      () => {
+        aborted = true;
+        rec.abort();
+      },
+    );
+    rec.onresult = (e) => {
+      for (let i = e.resultIndex; i < e.results.length; i++) text += e.results[i][0].transcript;
+    };
+    rec.onerror = (e) => {
+      if (e.error !== "no-speech") failure = new Error(e.error);
+    };
+    rec.onend = () => {
+      done();
+      if (aborted) reject(abortError());
+      else if (failure) reject(failure);
+      else resolve(text.trim().normalize("NFC"));
+    };
+    rec.start();
+  });
+}
+
+const FALLBACK_ERRORS = ["not-allowed", "language-not-supported"];
+
+async function viaRecorder(locale: "vi" | "en", o: ListenOptions): Promise<string> {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  const mime = ["audio/webm;codecs=opus", "audio/mp4"].find((m) =>
+    MediaRecorder.isTypeSupported(m),
+  );
+  const rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+  const chunks: Blob[] = [];
+  let aborted = false;
+  const stopped = new Promise<void>((resolve) => {
+    rec.onstop = () => resolve();
+  });
+  rec.ondataavailable = (e) => chunks.push(e.data);
+  const done = session(
+    o,
+    () => rec.state !== "inactive" && rec.stop(),
+    () => {
+      aborted = true;
+      if (rec.state !== "inactive") rec.stop();
+    },
+  );
+  rec.start();
+  await stopped;
+  for (const t of stream.getTracks()) t.stop(); // no stuck mic indicator
+  done();
+  if (aborted) throw abortError();
+
+  const blob = new Blob(chunks, { type: rec.mimeType || mime });
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  // shortcut: base64 via btoa on 300 KB max, fine; chunk it if the cap ever grows.
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  const res = await fetch("/api/stt", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ audio: btoa(bin), mime: blob.type, locale }),
+  });
+  const json = (await res.json().catch(() => ({}))) as { text?: string; error?: string };
+  if (!res.ok || typeof json.text !== "string")
+    throw new Error(json.error ?? "all_providers_failed");
+  return json.text.normalize("NFC");
+}
+
+/** Spoken question as NFC text. Web Speech when usable, else record + POST /api/stt.
+ *  Rejects: AbortError on cancel; Error(message = error code) when the UI should fall back to the text box. */
+export async function listen(locale: "vi" | "en", o: ListenOptions = {}): Promise<string> {
+  if (o.signal?.aborted) throw abortError();
+  const Ctor = recognitionCtor();
+  if (Ctor) {
+    try {
+      return await viaWebSpeech(Ctor, locale, o);
+    } catch (e) {
+      if (!(e instanceof Error) || !FALLBACK_ERRORS.includes(e.message)) throw e;
+    }
+  }
+  return viaRecorder(locale, o);
+}
