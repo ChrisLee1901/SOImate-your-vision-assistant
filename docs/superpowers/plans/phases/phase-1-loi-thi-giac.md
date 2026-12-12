@@ -119,7 +119,7 @@ Task/step có nhãn 👤 thì dừng lại và hỏi tôi.
   - live OK thì có `provider`, `latencyMs`, `budgetLeft`.
 - [x] **Step 2:** Test chống rò: spy `console.*` và `withTrace`, rồi assert không chuỗi nào chứa 100 ký tự đầu của base64 ảnh.
 - [x] **Step 3:** Implement theo đúng thứ tự Global Constraints. Sau `runChain` thì `applySafety(applyUncertainty(...))`. Header `x-soi-provider`. `maxDuration = 30`. `/api/budget` trả `{vision: number|null}` (tổng `left` của các provider), `Cache-Control: s-maxage=30`.
-- [ ] **Step 4:** Chạy test, kỳ vọng PASS. Chạy `pnpm dev` rồi `curl -X POST localhost:3000/api/vision -d @e2e/fixtures/scene.json`. Kỳ vọng 200. Commit `feat(api): /api/vision with guards, chain, replay`.
+- [x] **Step 4:** Chạy test, kỳ vọng PASS. Chạy `pnpm dev` rồi `curl -X POST localhost:3000/api/vision -d @e2e/fixtures/scene.json`. Kỳ vọng 200. Commit `feat(api): /api/vision with guards, chain, replay`.
 
 ### Task 1.5: Replay + `pnpm record`
 
