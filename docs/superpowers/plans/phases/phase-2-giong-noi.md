@@ -105,6 +105,6 @@ Task/step có nhãn 👤 thì dừng lại và hỏi tôi.
 - [x] **Step 1:** `ReadoutSetting` là radiogroup 2 lựa chọn (nhãn i18n `readout.screenreader`, `readout.app`). Dùng ở Onboarding (3.4) và `/settings`.
 - [ ] **Step 2:** Bấm vào vùng kết quả hoặc nút "Dừng" thì `stopSpeaking()`. Chụp ảnh mới cũng dừng câu đang đọc.
   - Ghi chú: nối dây hoãn sang Task 3.3 (ResultRegion/CaptureButton chưa tồn tại). Key `readout.stop` đã có sẵn trong messages.
-- [ ] **👤 Step 3:** Bật TalkBack. Ở chế độ `screenreader`, xác nhận chỉ nghe TalkBack đọc. Chuyển sang `app` và tắt TalkBack, xác nhận nghe giọng Gemini. Ghi kết quả vào `docs/spikes.md`. Commit `feat(speech): readout mode`.
+- [ ] **👤 Step 3:** (chỉ test trên iPhone, dùng VoiceOver thay TalkBack; làm ở Task 3.5 khi đã có `ResultRegion` + `ReadoutSetting` gắn vào trang, vì hiện chưa có UI nào gọi `speak()`) Bật TalkBack. Ở chế độ `screenreader`, xác nhận chỉ nghe TalkBack đọc. Chuyển sang `app` và tắt TalkBack, xác nhận nghe giọng Gemini. Ghi kết quả vào `docs/spikes.md`. Commit `feat(speech): readout mode`.
 
 ---
