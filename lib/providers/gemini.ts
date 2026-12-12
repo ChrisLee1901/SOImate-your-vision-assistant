@@ -1,17 +1,19 @@
-import { google } from "@ai-sdk/google";
+import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { generateText, type LanguageModel, Output } from "ai";
+import { env } from "../env";
 import { buildPrompt } from "../vision/prompt";
 import { VisionResult } from "../vision/schema";
 import type { VisionProvider } from "./types";
 
 export const GEMINI_MODEL = "gemini-3.5-flash-lite";
 
-export function createGemini(model: LanguageModel = google(GEMINI_MODEL)): VisionProvider {
+// Default model is built lazily so a missing key fails per request (chain falls back), not at import.
+export function createGemini(model?: LanguageModel): VisionProvider {
   return {
     id: "gemini",
     async describe(req, signal) {
       const { output } = await generateText({
-        model,
+        model: model ?? createGoogleGenerativeAI({ apiKey: env.GEMINI_API_KEY })(GEMINI_MODEL),
         output: Output.object({ schema: VisionResult }),
         messages: [
           {

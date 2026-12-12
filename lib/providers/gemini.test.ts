@@ -3,6 +3,9 @@ import { describe, expect, it, vi } from "vitest";
 import type { VisionRequest } from "../vision/schema";
 import { createGemini } from "./gemini";
 
+const factory = vi.hoisted(() => vi.fn());
+vi.mock("@ai-sdk/google", () => ({ createGoogleGenerativeAI: factory }));
+vi.mock("../env", () => ({ env: { GEMINI_API_KEY: "test-key" } }));
 vi.mock("../vision/prompt", () => ({ buildPrompt: () => "PROMPT" }));
 
 const result = {
@@ -44,5 +47,11 @@ describe("gemini provider", () => {
     await expect(
       createGemini(model).describe({ ...req, mode: "describe" }, new AbortController().signal),
     ).rejects.toThrow();
+  });
+
+  it("builds the default model with env.GEMINI_API_KEY", async () => {
+    factory.mockReturnValue(() => mk(JSON.stringify(result)));
+    await createGemini().describe(req, new AbortController().signal);
+    expect(factory).toHaveBeenCalledWith({ apiKey: "test-key" });
   });
 });
