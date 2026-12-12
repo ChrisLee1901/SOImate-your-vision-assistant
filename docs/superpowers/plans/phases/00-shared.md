@@ -85,7 +85,7 @@ vn-vision-assistant/
     ocr/tesseract.ts                                # offline read
   i18n/routing.ts  i18n/request.ts  messages/vi.json  messages/en.json
   public/models/vnd-mnv4s-int8.onnx  public/replay/<id>/*.{jpg,wav}  public/audio/*.wav
-  data/replays/<id>.json  data/ATTRIBUTION.md
+  data/replays/<id>.json  data/replays/ATTRIBUTION.md
   scripts/smoke-providers.ts  scripts/record.ts  scripts/fetch-eval-data.ts
   eval/samples/*.json  eval/safety/prompts.jsonl  eval/labels-vn/*.json  eval/run.ts  eval/metrics.ts
        eval/money.ts  eval/replay.test.ts  eval/thresholds.json  eval/results/*.json  eval/data/ (gitignore)
