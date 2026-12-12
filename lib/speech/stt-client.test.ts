@@ -106,7 +106,7 @@ describe("Web Speech", () => {
 });
 
 describe("fallback to MediaRecorder + /api/stt", () => {
-  for (const code of ["not-allowed", "language-not-supported"]) {
+  for (const code of ["not-allowed", "language-not-supported", "service-not-allowed"]) {
     it(`on ${code}`, async () => {
       FakeSR.script = (r) => {
         r.onerror?.({ error: code });
@@ -201,6 +201,57 @@ describe("cancel", () => {
     (FakeMR.last as unknown as { onerror: () => void }).onerror();
     await assertion;
     expect(track.stop).toHaveBeenCalled();
+  });
+  it("abort during upload rejects AbortError (signal passed to fetch)", async () => {
+    setSR(false);
+    fetchMock.mockImplementation(
+      (_u: string, init: { signal: AbortSignal }) =>
+        new Promise((_, rej) =>
+          init.signal.addEventListener("abort", () => rej(new DOMException("x", "AbortError"))),
+        ),
+    );
+    const c = new AbortController();
+    const p = listen("vi", { signal: c.signal });
+    const assertion = expect(p).rejects.toMatchObject({ name: "AbortError" });
+    await vi.advanceTimersByTimeAsync(0);
+    stopListening();
+    await vi.advanceTimersByTimeAsync(0);
+    c.abort();
+    await assertion;
+  });
+  it("rec.start() throwing cleans up and rethrows", async () => {
+    setSR(false);
+    const states: string[] = [];
+    const orig = FakeMR.prototype.start;
+    FakeMR.prototype.start = () => {
+      throw new Error("start failed");
+    };
+    try {
+      await expect(listen("vi", { onState: (s) => states.push(s) })).rejects.toThrow(
+        "start failed",
+      );
+    } finally {
+      FakeMR.prototype.start = orig;
+    }
+    expect(track.stop).toHaveBeenCalled();
+    expect(states).toEqual(["listening", "stopped"]);
+    stopListening(); // must be a no-op: stopCurrent cleared
+  });
+  it("blob type falls back to the requested mime when rec.mimeType is empty", async () => {
+    setSR(false);
+    const orig = FakeMR.prototype.stop;
+    FakeMR.prototype.stop = function (this: FakeMR) {
+      this.mimeType = "";
+      orig.call(this);
+    };
+    try {
+      const p = listen("vi");
+      await vi.advanceTimersByTimeAsync(15_000);
+      await p;
+    } finally {
+      FakeMR.prototype.stop = orig;
+    }
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).mime).toBe("audio/webm;codecs=opus");
   });
   it("already aborted rejects immediately", async () => {
     await expect(listen("vi", { signal: AbortSignal.abort() })).rejects.toMatchObject({

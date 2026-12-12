@@ -79,7 +79,7 @@ function viaWebSpeech(Ctor: new () => SR, locale: "vi" | "en", o: ListenOptions)
   });
 }
 
-const FALLBACK_ERRORS = ["not-allowed", "language-not-supported"];
+const FALLBACK_ERRORS = ["not-allowed", "language-not-supported", "service-not-allowed"];
 
 async function viaRecorder(locale: "vi" | "en", o: ListenOptions): Promise<string> {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -87,15 +87,14 @@ async function viaRecorder(locale: "vi" | "en", o: ListenOptions): Promise<strin
     for (const t of stream.getTracks()) t.stop(); // no stuck mic indicator
   };
   let rec: MediaRecorder;
+  let mime: string | undefined;
   let done = () => {};
   const chunks: Blob[] = [];
   let aborted = false;
   try {
     // Cancelled while the permission prompt was open.
     if (o.signal?.aborted) throw abortError();
-    const mime = ["audio/webm;codecs=opus", "audio/mp4"].find((m) =>
-      MediaRecorder.isTypeSupported(m),
-    );
+    mime = ["audio/webm;codecs=opus", "audio/mp4"].find((m) => MediaRecorder.isTypeSupported(m));
     rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
     const stopped = new Promise<void>((resolve, reject) => {
       rec.onstop = () => resolve();
@@ -118,7 +117,7 @@ async function viaRecorder(locale: "vi" | "en", o: ListenOptions): Promise<strin
   }
   if (aborted) throw abortError();
 
-  const blob = new Blob(chunks, { type: rec.mimeType });
+  const blob = new Blob(chunks, { type: rec.mimeType || mime });
   const bytes = new Uint8Array(await blob.arrayBuffer());
   // shortcut: base64 via btoa on 300 KB max, fine; chunk it if the cap ever grows.
   let bin = "";
@@ -127,6 +126,7 @@ async function viaRecorder(locale: "vi" | "en", o: ListenOptions): Promise<strin
   }
   const res = await fetch("/api/stt", {
     method: "POST",
+    signal: o.signal,
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ audio: btoa(bin), mime: blob.type, locale }),
   });
@@ -137,7 +137,9 @@ async function viaRecorder(locale: "vi" | "en", o: ListenOptions): Promise<strin
 }
 
 /** Spoken question as NFC text. Web Speech when usable, else record + POST /api/stt.
- *  Rejects: AbortError on cancel; Error(message = error code) when the UI should fall back to the text box. */
+ *  Rejects: AbortError on cancel; Error(message = server error code, e.g. budget_exhausted) when /api/stt refuses.
+ *  In the recorder path a denied mic rejects with the browser's DOMException (name NotAllowedError) and offline
+ *  with a TypeError, so callers (AskBar) must map by error name as well as message. */
 export async function listen(locale: "vi" | "en", o: ListenOptions = {}): Promise<string> {
   if (o.signal?.aborted) throw abortError();
   const Ctor = recognitionCtor();

@@ -4,7 +4,13 @@ export type SpeakResult = "played" | "silent" | "no_voice";
 
 let audio: HTMLAudioElement | undefined;
 
+// Bumped by every stop/speak so a reply still loading can tell it was superseded.
+let gen = 0;
+// shortcut: per-session memory (reset on reload), upgrade to Pacific-day expiry if sessions get long.
+let serverTtsOff = false;
+
 export function stopSpeaking() {
+  gen++;
   audio?.pause();
   audio = undefined;
   if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
@@ -27,8 +33,9 @@ function voicesFor(locale: string): Promise<SpeechSynthesisVoice[]> {
   });
 }
 
-async function viaDevice(text: string, locale: string): Promise<SpeakResult> {
+async function viaDevice(text: string, locale: string, g: number): Promise<SpeakResult> {
   const [voice] = await voicesFor(locale);
+  if (g !== gen) return "silent";
   if (!voice) return "no_voice"; // never let an English voice read Vietnamese
   const u = new SpeechSynthesisUtterance(text);
   u.voice = voice;
@@ -44,19 +51,27 @@ export async function speak(
 ): Promise<SpeakResult> {
   if (readout === "screenreader") return "silent";
   stopSpeaking();
-  try {
-    const res = await fetch("/api/tts", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ text, locale }),
-    });
-    if (res.status === 200) {
-      audio = new Audio(URL.createObjectURL(await res.blob()));
-      await audio.play();
-      return "played";
+  const g = gen;
+  if (!serverTtsOff) {
+    try {
+      const res = await fetch("/api/tts", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ text, locale }),
+      });
+      if (g !== gen) return "silent";
+      if (res.status === 200) {
+        const url = URL.createObjectURL(await res.blob());
+        if (g !== gen) return "silent";
+        audio = new Audio(url);
+        await audio.play();
+        return "played";
+      }
+      if (res.status === 429 || res.headers.get("x-soi-tts") === "fallback") serverTtsOff = true;
+    } catch {
+      // offline, server error or autoplay blocked: use the device voice
+      if (g !== gen) return "silent";
     }
-  } catch {
-    // offline, server error or autoplay blocked: use the device voice
   }
-  return viaDevice(text, locale);
+  return viaDevice(text, locale, g);
 }

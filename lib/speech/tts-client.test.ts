@@ -133,3 +133,62 @@ describe("stopSpeaking", () => {
     expect(synth.cancel).toHaveBeenCalled();
   });
 });
+
+describe("races and fallback memory", () => {
+  it("two concurrent speak() calls: only the latest plays", async () => {
+    let release: (r: Response) => void = () => {};
+    const f = vi
+      .fn()
+      .mockImplementationOnce(() => new Promise<Response>((r) => (release = r)))
+      .mockImplementationOnce(async () => wav());
+    vi.stubGlobal("fetch", f);
+    const first = speak("một", "vi", "app");
+    expect(await speak("hai", "vi", "app")).toBe("played");
+    release(wav());
+    expect(await first).toBe("silent");
+    expect(AudioMock).toHaveBeenCalledTimes(1);
+  });
+  it("stopSpeaking() while fetch is pending: nothing plays afterwards", async () => {
+    let release: (r: Response) => void = () => {};
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => new Promise<Response>((r) => (release = r))),
+    );
+    const p = speak("hi", "vi", "app");
+    stopSpeaking();
+    release(wav());
+    expect(await p).toBe("silent");
+    expect(AudioMock).not.toHaveBeenCalled();
+    expect(synth.speak).not.toHaveBeenCalled();
+  });
+  it("after x-soi-tts: fallback or 429, goes straight to the device voice", async () => {
+    const freshImport = async () => {
+      const stub = globalThis.URL;
+      vi.unstubAllGlobals(); // vite needs the real URL while importing
+      vi.resetModules();
+      const mod = await import("./tts-client");
+      vi.stubGlobal("URL", stub);
+      vi.stubGlobal("speechSynthesis", synth);
+      vi.stubGlobal("SpeechSynthesisUtterance", class {});
+      return mod;
+    };
+    const fresh = await freshImport();
+    const f = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(null, { status: 204, headers: { "x-soi-tts": "fallback" } }),
+      );
+    vi.stubGlobal("fetch", f);
+    await fresh.speak("a", "vi", "app");
+    await fresh.speak("b", "vi", "app");
+    expect(f).toHaveBeenCalledTimes(1);
+    expect(synth.speak).toHaveBeenCalledTimes(2);
+
+    const fresh2 = await freshImport();
+    const g = vi.fn().mockResolvedValue(new Response(null, { status: 429 }));
+    vi.stubGlobal("fetch", g);
+    await fresh2.speak("a", "vi", "app");
+    await fresh2.speak("b", "vi", "app");
+    expect(g).toHaveBeenCalledTimes(1);
+  });
+});
